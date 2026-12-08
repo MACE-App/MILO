@@ -1,0 +1,94 @@
+{
+  "id": "appfirewall",
+  "name": "macOS Application Firewall",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "macOS Application Firewall (socketfilterfw) allow/deny log (/var/log/appfirewall.log).",
+  "detect": [
+    "socketfilterfw",
+    "stealth mode",
+    "application firewall",
+    "deny tcp",
+    "allow tcp"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/appfirewall.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:apple.logo"],
+  "linePattern": "^(?<timestamp>\\w{3}\\s+\\d{1,2} \\d{2}:\\d{2}:\\d{2}) (?<host>\\S+) socketfilterfw\\[(?<pid>\\d+)\\](?: <(?<level>[^>]+)>)?: (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 130,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "host",
+      "title": "Host",
+      "width": 110,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "Error": {
+      "severity": "error",
+      "label": "ERROR",
+      "color": "red"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "stealth mode"
+      ],
+      "severity": "warning",
+      "label": "Stealth",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "deny ",
+        "denied",
+        "blocked",
+        "block "
+      ],
+      "severity": "warning",
+      "label": "Deny",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "allow "
+      ],
+      "severity": "success",
+      "label": "Allow",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "is listening",
+        "listening from",
+        "listening on"
+      ],
+      "severity": "info",
+      "label": "Listen",
+      "color": "blue"
+    }
+  ]
+}

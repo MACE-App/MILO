@@ -1,0 +1,124 @@
+{
+  "id": "launchd",
+  "name": "macOS launchd",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "launchd / XPC service lifecycle log (/var/log/com.apple.xpc.launchd/launchd.log).",
+  "detect": [
+    "(pid/",
+    "(user/",
+    "(gui/",
+    "<notice>:"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/com.apple.xpc.launchd/launchd.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:apple.logo"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+) (?:\\((?<origin>[^)]*)\\) )?<(?<level>[^>]+)>: (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 175,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "origin",
+      "title": "Source",
+      "width": 210,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "Error": {
+      "severity": "error",
+      "label": "ERROR",
+      "color": "red"
+    },
+    "Warning": {
+      "severity": "warning",
+      "label": "WARN",
+      "color": "orange"
+    },
+    "Notice": {
+      "severity": "info",
+      "label": "NOTICE",
+      "color": "blue"
+    },
+    "Info": {
+      "severity": "info",
+      "label": "INFO",
+      "color": "blue"
+    },
+    "Debug": {
+      "severity": "debug",
+      "label": "DEBUG",
+      "color": "gray"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "throttling respawn",
+        "throttled"
+      ],
+      "severity": "warning",
+      "label": "Throttled",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "denied lookup",
+        "sandbox restriction",
+        "denied job"
+      ],
+      "severity": "warning",
+      "label": "Denied",
+      "color": "yellow"
+    },
+    {
+      "contains": [
+        "successfully spawned",
+        "successfully bootstrapped"
+      ],
+      "severity": "success",
+      "label": "Spawn",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "will exit",
+        "service exited",
+        "exited due to",
+        "service terminated"
+      ],
+      "severity": "info",
+      "label": "Exit",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "xpcproxy",
+        "bootstrapping",
+        "internal event"
+      ],
+      "severity": "debug",
+      "label": "XPC",
+      "color": "gray"
+    }
+  ]
+}

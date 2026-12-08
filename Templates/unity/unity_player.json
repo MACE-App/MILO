@@ -1,0 +1,95 @@
+{
+  "id": "unity_player",
+  "name": "Unity Player / Editor",
+  "vendor": "unity",
+  "color": "gray",
+  "description": "Unity's free-form logs — a Unity game's Player.log / Player-prev.log (~/Library/Logs/<Company>/<Product>/) and the Editor's ~/Library/Logs/Unity/Editor.log. Exceptions are followed by indented `at …` stack lines; some games prefix their own lines with `MM/DD/YYYY HH:MM:SS:`.",
+  "detect": [
+    "unityengine",
+    "mono path[",
+    "mono config path",
+    "initialize engine version",
+    "gfxdevice:",
+    "[physics::module]",
+    "(filename:",
+    "unloadtime:",
+    "[subsystems]",
+    "unity editor version",
+    "metal devices available"
+  ],
+  "minMatch": 0.02,
+  "minStructure": 0.3,
+  "paths": [
+    "~/Library/Logs/Unity/Editor.log",
+    "~/Library/Logs/Unity/Editor-prev.log"
+  ],
+  "icon": [
+    "com.unity3d.unityhub",
+    "/Applications/Unity Hub.app",
+    "symbol:cube"
+  ],
+  "linePattern": "^(?!\\s)(?:(?<timestamp>\\d{2}/\\d{2}/\\d{4} \\d{2}:\\d{2}:\\d{2}): )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "Exception:",
+        "Exception ",
+        "NullReferenceException",
+        "DllNotFoundException"
+      ],
+      "severity": "error",
+      "label": "Exception",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "Error",
+        "error CS",
+        "Failed"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "Warning",
+        "warning CS"
+      ],
+      "severity": "warning",
+      "label": "Warning",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "Initialize engine version",
+        "Unity Editor version"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "Loading",
+        "Loaded",
+        "Unloading"
+      ],
+      "severity": "debug",
+      "label": "Load",
+      "color": "gray"
+    }
+  ]
+}

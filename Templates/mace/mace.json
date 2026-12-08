@@ -1,0 +1,113 @@
+{
+  "id": "mace",
+  "name": "mSCP Project",
+  "vendor": "mace",
+  "color": "cyan",
+  "description": "MACE / macOS Security Compliance Project (mSCP) baseline log (e.g. /Library/Logs/cis_lvl2_baseline.log) — [LEVEL] [ISO8601] message. Audit checks pass/fail and remediation outcomes.",
+  "detect": [
+    "compliance scan",
+    "already compliant",
+    "audit_",
+    "_configure ",
+    "remediation for",
+    "passed (result:",
+    "failed (result:"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/Library/Logs/cis_lvl2_baseline.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.mace.app", "/Applications/MACE.app", "symbol:checkmark.shield"],
+  "linePattern": "^\\[(?<level>[A-Z]+)\\] \\[(?<timestamp>[^\\]]+)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 175,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "failed ("
+      ],
+      "severity": "error",
+      "label": "Fail",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "all checks passed",
+        "compliance scan complete",
+        "remediation complete"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "total failures"
+      ],
+      "severity": "warning",
+      "label": "Summary",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "passed ("
+      ],
+      "severity": "success",
+      "label": "Pass",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "already compliant"
+      ],
+      "severity": "info",
+      "label": "Compliant",
+      "color": "mint"
+    },
+    {
+      "contains": [
+        "starting compliance scan",
+        "starting remediation",
+        "starting"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "remediating",
+        "remediation"
+      ],
+      "severity": "info",
+      "label": "Remediate",
+      "color": "teal"
+    }
+  ]
+}

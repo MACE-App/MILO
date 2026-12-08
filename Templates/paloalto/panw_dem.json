@@ -1,0 +1,55 @@
+{
+  "id": "panw_dem",
+  "name": "Palo Alto DEM",
+  "vendor": "paloalto",
+  "color": "orange",
+  "description": "Palo Alto Networks DEM (Digital Experience Monitoring) service logs under /Library/Logs/PaloAltoNetworks/DEM — timestamp+tz - level: message. Severity comes from the level field (info/warning/error).",
+  "detect": [
+    "+0000 - info:",
+    " - info:",
+    " - warning:",
+    " - error:"
+  ],
+  "minMatch": 0.5,
+  "dayDividers": true,
+  "icon": ["com.paloaltonetworks.GlobalProtect.client", "/Applications/GlobalProtect.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+[+-]\\d{4}) - (?<level>\\w+): (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 195,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    }
+  },
+  "rules": []
+}

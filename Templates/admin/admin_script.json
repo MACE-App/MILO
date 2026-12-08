@@ -1,0 +1,118 @@
+{
+  "id": "admin_script",
+  "name": "Admin Script",
+  "vendor": "admin",
+  "color": "mint",
+  "description": "Admin / Self Service script logs written as `YYYY-MM-DD HH:MM:SS [LEVEL] message` — e.g. /var/log/set_time_zone.log, app_uninstaller.log, collect_user_logs.log, recommend_user_reboot.log, disk_usage.log.",
+  "detect": [
+    " [info] ",
+    " [warn] ",
+    " [warning] ",
+    " [error] ",
+    " [debug] ",
+    " [ok] "
+  ],
+  "minMatch": 0.5,
+  "dayDividers": true,
+  "paths": [
+    "/var/log/set_time_zone.log",
+    "/var/log/app_uninstaller.log",
+    "/var/log/collect_user_logs.log",
+    "/var/log/recommend_user_reboot.log",
+    "/var/log/disk_usage.log"
+  ],
+  "icon": ["symbol:terminal"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}) \\[(?<level>[A-Z]+)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 72,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "OK": {
+      "severity": "success",
+      "color": "green",
+      "label": "OK"
+    },
+    "SUCCESS": {
+      "severity": "success",
+      "color": "green",
+      "label": "OK"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "FATAL": {
+      "severity": "error",
+      "color": "red",
+      "label": "FATAL"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "====="
+      ],
+      "severity": "debug",
+      "label": "Run",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "running as root",
+        "mode=verbose",
+        "mode=quiet"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "complete",
+        "finished",
+        "done"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "vscode",
+  "name": "VS Code",
+  "vendor": "microsoft",
+  "color": "blue",
+  "description": "Visual Studio Code (and forks like Cursor/VSCodium) logs under ~/Library/Application Support/Code/logs/<session>/ — main, renderer, exthost, ptyhost… — `YYYY-MM-DD HH:MM:SS.mmm [level] message`.",
+  "detect": [
+    "[info]",
+    "[warning]",
+    "[error]",
+    "[trace]",
+    "[debug]",
+    "[critical]"
+  ],
+  "minMatch": 0.2,
+  "dayDividers": true,
+  "icon": ["com.microsoft.VSCode", "/Applications/Visual Studio Code.app", "/Applications/Cursor.app", "/Applications/VSCodium.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) \\[(?<level>[a-z]+)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 185,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 72,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "trace": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "TRACE"
+    },
+    "debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "info": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "warning": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "critical": {
+      "severity": "error",
+      "color": "red",
+      "label": "CRIT"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "_doActivateExtension",
+        "activating extension"
+      ],
+      "severity": "info",
+      "label": "Activate",
+      "color": "indigo"
+    },
+    {
+      "contains": [
+        "extension host with pid",
+        "extension host started",
+        "extension host terminated"
+      ],
+      "severity": "info",
+      "label": "ExtHost",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "unresponsive",
+        "crashed",
+        "exited with code"
+      ],
+      "severity": "warning",
+      "label": "Crash",
+      "color": "orange"
+    }
+  ],
+  "minStructure": 0.2
+}

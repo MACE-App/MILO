@@ -1,0 +1,82 @@
+{
+  "id": "edge_diagnostic",
+  "name": "Microsoft Edge Diagnostics",
+  "vendor": "microsoft",
+  "color": "blue",
+  "description": "Microsoft Edge profile diagnostic logs (~/Library/Application Support/Microsoft Edge/<Profile>/favorites_diagnostic.log and Sync Data/Logs/sync_diagnostic.log) — `YYYY-MM-DD HH:MM:SS.mmm: [LEVEL][Area] message`.",
+  "detect": [
+    ": [info]",
+    ": [warning]",
+    ": [error]",
+    ": [verbose]"
+  ],
+  "minMatch": 0.5,
+  "paths": [
+    "~/Library/Application Support/Microsoft Edge/Default/favorites_diagnostic.log",
+    "~/Library/Application Support/Microsoft Edge/Default/Sync Data/Logs/sync_diagnostic.log"
+  ],
+  "icon": [
+    "com.microsoft.edgemac",
+    "/Applications/Microsoft Edge.app"
+  ],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}): \\[(?<level>[A-Z]+)\\](?:\\[(?<component>[^\\]]+)\\])? (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 175,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "component",
+      "title": "Area",
+      "width": 80,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "VERBOSE": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "VERBOSE"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Stopped:",
+        "Reset engine"
+      ],
+      "severity": "info",
+      "label": "Sync",
+      "color": "teal"
+    }
+  ]
+}

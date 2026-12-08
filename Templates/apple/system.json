@@ -1,0 +1,101 @@
+{
+  "id": "system",
+  "name": "macOS System Log",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "Classic BSD syslog (/var/log/system.log) — Mon DD HH:MM:SS host process[pid]: message.",
+  "detect": [
+    "syslogd",
+    "asl sender",
+    "sender statistics",
+    "bootlog",
+    "kernel[0]:"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/system.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:apple.logo"],
+  "linePattern": "^(?<timestamp>\\w{3}\\s+\\d+\\s+\\d{2}:\\d{2}:\\d{2}) (?<host>\\S+) (?<process>[^\\[]+)\\[(?<pid>\\d+)\\]: (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 130,
+      "secondary": true
+    },
+    {
+      "field": "host",
+      "title": "Host",
+      "width": 110,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "process",
+      "title": "Process",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "error",
+        "failed",
+        "panic",
+        "fault",
+        "denied",
+        "unable to",
+        "could not",
+        "critical"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "warning",
+        "deprecated",
+        "timeout",
+        "retrying"
+      ],
+      "severity": "warning",
+      "label": "Warn",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "sudo:",
+        "authentication",
+        "session opened",
+        "session closed"
+      ],
+      "severity": "info",
+      "label": "Auth",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "statistics",
+        "turned over"
+      ],
+      "severity": "debug",
+      "label": "Stats",
+      "color": "gray"
+    }
+  ]
+}

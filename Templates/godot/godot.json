@@ -1,0 +1,106 @@
+{
+  "id": "godot",
+  "name": "Godot Engine",
+  "vendor": "godot",
+  "color": "blue",
+  "description": "Godot Engine project log (~/Library/Application Support/Godot/app_userdata/<project>/logs/godot.log, plus timestamped godotYYYY-MM-DDTHH.MM.SS.log copies) — free-form print() output, with ERROR:/WARNING:/SCRIPT ERROR: lines followed by indented `at:` traces.",
+  "detect": [
+    "godot engine v",
+    "godotengine.org",
+    "res://",
+    "gdscript",
+    "script error:",
+    "user error:"
+  ],
+  "minMatch": 0.005,
+  "minStructure": 0.3,
+  "icon": [
+    "org.godotengine.godot",
+    "/Applications/Godot.app",
+    "/Applications/Godot_mono.app",
+    "symbol:gamecontroller"
+  ],
+  "linePattern": "^(?!\\s)(?:(?<level>SCRIPT ERROR|SHADER ERROR|USER SCRIPT ERROR|USER ERROR|USER WARNING|ERROR|WARNING): )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 110,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "SCRIPT ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "SCRIPT"
+    },
+    "SHADER ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "SHADER"
+    },
+    "USER SCRIPT ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "SCRIPT"
+    },
+    "USER ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "USER WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Godot Engine v"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "Parse Error",
+        "Invalid call",
+        "Invalid access",
+        "Invalid get index",
+        "Null instance"
+      ],
+      "severity": "error",
+      "label": "Script",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "leaked at exit",
+        "ObjectDB instances leaked"
+      ],
+      "severity": "warning",
+      "label": "Leak",
+      "color": "orange"
+    }
+  ]
+}

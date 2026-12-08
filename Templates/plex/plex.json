@@ -1,0 +1,121 @@
+{
+  "id": "plex",
+  "name": "Plex Media Server",
+  "vendor": "plex",
+  "color": "yellow",
+  "description": "Plex Media Server / Player log (~/Library/Logs/Plex/Plex.log) — date time [thread] LEVEL - [Component] message.",
+  "detect": [
+    "happy plexing",
+    "[nanoserver]",
+    "[codecmanager]",
+    "plex media server",
+    "starting plex version"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "~/Library/Logs/Plex/Plex.log",
+    "~/Library/Logs/Plex/Plex Media Server.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.plexapp.plexmediaserver", "/Applications/Plex Media Server.app", "tv.plex.desktop", "/Applications/Plex.app"],
+  "linePattern": "^(?<timestamp>\\w{3} \\d{1,2}, \\d{4} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) \\[(?<thread>0x[0-9a-f]+)\\] (?<level>\\w+) - (?:\\[(?<component>[^\\]]+)\\] )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 175,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "thread",
+      "title": "Thread",
+      "width": 100,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "component",
+      "title": "Component",
+      "width": 130,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "blue",
+      "label": "INFO"
+    },
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "VERBOSE": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "VERBOSE"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "crash",
+        "fatal",
+        "panic",
+        "segfault",
+        "abort"
+      ],
+      "severity": "error",
+      "label": "Crash",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "happy plexing",
+        "starting plex version"
+      ],
+      "severity": "success",
+      "label": "Start",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "update available",
+        "downloading update",
+        "installing update"
+      ],
+      "severity": "warning",
+      "label": "Update",
+      "color": "orange"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "cups",
+  "name": "macOS CUPS Access Log",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "CUPS printing service access log, Common Log Format (/var/log/cups/access_log).",
+  "detect": [
+    "cups-get",
+    "create-job",
+    "send-document",
+    "ipp/",
+    "print-job"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/cups/access_log"
+  ],
+  "dayDividers": false,
+  "icon": ["symbol:apple.logo"],
+  "linePattern": "^(?<host>\\S+) \\S+ (?<user>\\S+) \\[(?<time>[^\\]]+)\\] \"(?<request>[^\"]*)\" (?<status>\\d{3}) (?<bytes>\\S+) (?<operation>\\S+) (?<ippstatus>\\S+)$",
+  "columns": [
+    {
+      "field": "time",
+      "title": "Time",
+      "width": 185,
+      "secondary": true
+    },
+    {
+      "field": "host",
+      "title": "Host",
+      "width": 90,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "status",
+      "title": "Status",
+      "width": 56,
+      "secondary": true
+    },
+    {
+      "field": "operation",
+      "title": "Operation",
+      "width": 170
+    },
+    {
+      "field": "request",
+      "title": "Request"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "client-error",
+        "server-error",
+        " 500 ",
+        " 403 ",
+        " 404 "
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "cancel-job",
+        "purge-jobs"
+      ],
+      "severity": "warning",
+      "label": "Cancel",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "print-job",
+        "send-document",
+        "create-job"
+      ],
+      "severity": "info",
+      "label": "Print",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "cups-add-modify-printer",
+        "cups-delete-printer",
+        "set-printer",
+        "pause-printer",
+        "resume-printer"
+      ],
+      "severity": "info",
+      "label": "Config",
+      "color": "purple"
+    },
+    {
+      "contains": [
+        "get-ppd",
+        "cups-get-ppds",
+        "cups-get-document",
+        "get-printer-attributes",
+        "get-jobs"
+      ],
+      "severity": "debug",
+      "label": "Query",
+      "color": "gray"
+    }
+  ]
+}

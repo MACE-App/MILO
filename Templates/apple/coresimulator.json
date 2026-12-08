@@ -1,0 +1,98 @@
+{
+  "id": "coresimulator",
+  "name": "macOS CoreSimulator",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "Xcode CoreSimulator service log (~/Library/Logs/CoreSimulator/CoreSimulator.log) — Mon DD HH:MM:SS host process[pid] <Level>: message.",
+  "detect": [
+    "coresimulator",
+    "simulator runtime",
+    "com.apple.dt",
+    "simdevice"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "~/Library/Logs/CoreSimulator/CoreSimulator.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.apple.iphonesimulator", "com.apple.dt.Xcode", "symbol:apple.logo"],
+  "linePattern": "^(?<timestamp>\\w{3}\\s+\\d+\\s+\\d{2}:\\d{2}:\\d{2}) (?<host>\\S+) (?<process>[^\\[]+)\\[(?<pid>\\d+)\\] <(?<level>[^>]+)>: (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 130,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "host",
+      "title": "Host",
+      "width": 90,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "process",
+      "title": "Process",
+      "width": 170,
+      "secondary": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "Error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "Fault": {
+      "severity": "error",
+      "color": "red",
+      "label": "FAULT"
+    },
+    "Warning": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "Notice": {
+      "severity": "info",
+      "color": "blue",
+      "label": "NOTICE"
+    },
+    "Default": {
+      "severity": "info",
+      "color": "blue",
+      "label": "DEFAULT"
+    },
+    "Info": {
+      "severity": "info",
+      "color": "blue",
+      "label": "INFO"
+    },
+    "Debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    }
+  },
+  "rules": []
+}

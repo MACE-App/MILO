@@ -1,0 +1,124 @@
+{
+  "id": "unity_licensing",
+  "name": "Unity Licensing",
+  "vendor": "unity",
+  "color": "gray",
+  "description": "Unity licensing client logs (~/Library/Logs/Unity/Unity.Licensing.Client.log — `date - [pid] - [thread] - LEVEL - [Component] message` — and Unity.Entitlements.Audit.log, `date User Agent: […], … Entitlement requested: […]`).",
+  "detect": [
+    "unity.licensing",
+    "entitlement",
+    "user agent: ["
+  ],
+  "minMatch": 0.3,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Logs/Unity/Unity.Licensing.Client.log",
+    "~/Library/Logs/Unity/Unity.Entitlements.Audit.log"
+  ],
+  "icon": [
+    "com.unity3d.unityhub",
+    "/Applications/Unity Hub.app",
+    "symbol:cube"
+  ],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3})(?: - \\[\\s*(?<pid>\\d+)\\] - \\[\\s*(?<thread>[^\\]]+?)\\s*\\] - (?<level>[A-Z]+)\\s* - \\[(?<component>[^\\]]+)\\])? (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 175,
+      "secondary": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 55,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "thread",
+      "title": "Thread",
+      "width": 55,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "component",
+      "title": "Component",
+      "width": 260,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "TRACE": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "TRACE"
+    },
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "FATAL": {
+      "severity": "error",
+      "color": "red",
+      "label": "FATAL"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Entitlement requested",
+        "EntitlementDetails",
+        "Entitlements"
+      ],
+      "severity": "info",
+      "label": "Entitlement",
+      "color": "indigo"
+    },
+    {
+      "contains": [
+        "Detected client disconnect"
+      ],
+      "severity": "debug",
+      "label": "Disconnect",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "license"
+      ],
+      "severity": "info",
+      "label": "License",
+      "color": "blue"
+    }
+  ]
+}

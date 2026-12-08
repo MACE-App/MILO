@@ -1,0 +1,118 @@
+{
+  "id": "unifiedlog",
+  "name": "macOS Unified Log (log show)",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "macOS unified logging output from `log show` / a `.logarchive` exported to text — timestamp thread Type activity pid ttl process: (library) [subsystem:category] message.",
+  "detect": [
+    "com.apple",
+    "0x0",
+    "default",
+    "[com.apple"
+  ],
+  "minMatch": 0.3,
+  "dayDividers": true,
+  "icon": ["com.apple.Console", "symbol:apple.logo"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{6}[-+]\\d{4})\\s+(?<thread>0x[0-9a-f]+)\\s+(?<type>\\w+)\\s+(?<activity>0x[0-9a-f]+)\\s+(?<pid>\\d+)\\s+(?<ttl>\\d+)\\s+(?<process>[^:]+):\\s+(?:\\((?<library>[^)]*)\\)\\s+)?(?:\\[(?<subsystem>[A-Za-z0-9_.\\-]+):(?<category>[^\\]]*)\\]\\s+)?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 185,
+      "secondary": true
+    },
+    {
+      "field": "type",
+      "title": "Type",
+      "width": 72,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "process",
+      "title": "Process",
+      "width": 160,
+      "secondary": true
+    },
+    {
+      "field": "subsystem",
+      "title": "Subsystem",
+      "width": 190,
+      "secondary": true
+    },
+    {
+      "field": "category",
+      "title": "Category",
+      "width": 110,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "library",
+      "title": "Library",
+      "width": 110,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "type",
+  "levels": {
+    "Error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "Fault": {
+      "severity": "error",
+      "color": "red",
+      "label": "FAULT"
+    },
+    "Default": {
+      "severity": "info",
+      "color": "blue",
+      "label": "DEFAULT"
+    },
+    "Info": {
+      "severity": "info",
+      "color": "teal",
+      "label": "INFO"
+    },
+    "Debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "Activity": {
+      "severity": "info",
+      "color": "purple",
+      "label": "ACT"
+    },
+    "State": {
+      "severity": "info",
+      "color": "indigo",
+      "label": "STATE"
+    },
+    "UserAction": {
+      "severity": "info",
+      "color": "cyan",
+      "label": "USER"
+    },
+    "Timesync": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "TIMESYNC"
+    }
+  },
+  "rules": []
+}

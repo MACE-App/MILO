@@ -1,0 +1,95 @@
+{
+  "id": "github_desktop",
+  "name": "GitHub Desktop",
+  "vendor": "github",
+  "color": "purple",
+  "description": "GitHub Desktop daily log (~/Library/Application Support/GitHub Desktop/logs/YYYY-MM-DD.desktop.production.log) — `ISO8601Z - level: [process] message`.",
+  "detect": [
+    "z - info:",
+    "z - warn:",
+    "z - error:",
+    "z - debug:"
+  ],
+  "minMatch": 0.2,
+  "dayDividers": true,
+  "icon": ["com.github.GitHubClient", "/Applications/GitHub Desktop.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z) - (?<level>[a-z]+): (?:\\[(?<process>[a-z]+)\\] )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 185,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 72,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "process",
+      "title": "Process",
+      "width": 64,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "info": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "warn": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "push",
+        "pushed"
+      ],
+      "severity": "info",
+      "label": "Push",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "fetch",
+        "pull"
+      ],
+      "severity": "info",
+      "label": "Sync",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "git exited",
+        "failed"
+      ],
+      "severity": "warning",
+      "label": "Git",
+      "color": "orange"
+    }
+  ],
+  "minStructure": 0.2
+}

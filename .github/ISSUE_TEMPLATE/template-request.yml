@@ -1,0 +1,32 @@
+name: Template request
+description: A log MILO doesn't understand yet? Share a sample and we'll make a template for it.
+title: "Template request: "
+labels: ["template request"]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Which app or tool writes this log?
+      placeholder: e.g. Acme Agent 4.2
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Where does the log live?
+      placeholder: e.g. /Library/Logs/Acme/agent.log
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sample lines
+      description: |
+        10–20 lines, ideally including an error and a success. Remove anything private first:
+        in MILO, File ▸ Export and tick "Remove personal data".
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What should stand out?
+      description: Optional. Lines that mean something failed, finished, or is worth a label.

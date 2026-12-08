@@ -1,0 +1,79 @@
+{
+  "id": "panw_gp_driver",
+  "name": "GlobalProtect Driver",
+  "vendor": "paloalto",
+  "color": "orange",
+  "description": "Palo Alto GlobalProtect driver/virtual-adapter log (/Library/Logs/PaloAltoNetworks/GlobalProtect/debug_drv.log) — MM/DD/YYYY HH:MM:SS.uuuuuu[Level code]: message.",
+  "detect": [
+    "virtual adapter",
+    "virtual interface",
+    "driver version",
+    "driver control",
+    "register ends",
+    "unregister ends",
+    "receive thread",
+    "log thread",
+    "debug log level"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/Library/Logs/PaloAltoNetworks/GlobalProtect/debug_drv.log"
+  ],
+  "icon": ["com.paloaltonetworks.GlobalProtect.client", "/Applications/GlobalProtect.app"],
+  "linePattern": "^(?<timestamp>\\d{2}/\\d{2}/\\d{4} \\d{2}:\\d{2}:\\d{2}\\.\\d+)\\[(?<level>\\w+)\\s+(?<code>\\d+)\\]:\\s?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 185,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "code",
+      "title": "Code",
+      "width": 55,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    }
+  },
+  "rules": []
+}

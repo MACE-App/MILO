@@ -1,0 +1,63 @@
+{
+  "id": "zoom_install",
+  "name": "Zoom Installer",
+  "vendor": "zoom",
+  "color": "blue",
+  "description": "Zoom Workplace pkg installer log (/Library/Logs/zoomusinstall.log) — preinstall.sh / postinstall.sh output. Mostly free text; section headers and a few lines carry a [Mon Nov 16 10:32:54 EST 2026] timestamp, and #L3# marks leveled lines.",
+  "detect": [
+    "preinstall.sh[",
+    "postinstall.sh[",
+    "zoom.us.app",
+    "us.zoom.",
+    "verify codesign",
+    "installDaemon",
+    "#L3#"
+  ],
+  "minMatch": 0.2,
+  "paths": [
+    "/Library/Logs/zoomusinstall.log"
+  ],
+  "icon": ["us.zoom.xos", "/Applications/zoom.us.app"],
+  "runs": {
+    "title": "Install",
+    "start": ["starts preinstall.sh"]
+  },
+  "linePattern": "^(?=(?:.*?\\[(?<timestamp>[A-Z][a-z]{2} [A-Z][a-z]{2} +\\d{1,2} \\d{2}:\\d{2}:\\d{2}(?: [A-Z]{2,5})? \\d{4})\\])?)(?:#L(?<level>\\d)#\\s*)?(?<message>.*)$",
+  "columns": [
+    { "field": "timestamp", "title": "Time", "width": 200, "secondary": true },
+    { "field": "level", "title": "Level", "width": 50, "secondary": true, "hidden": true },
+    { "field": "message", "title": "Message" }
+  ],
+  "rules": [
+    {
+      "contains": ["failed", "error", "not permitted", "auth fail"],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": ["starts preinstall.sh", "starts postinstall.sh"],
+      "severity": "info",
+      "label": "Phase",
+      "color": "indigo"
+    },
+    {
+      "contains": ["auth success", "success!", "verifyres = 0"],
+      "severity": "success",
+      "label": "OK",
+      "color": "green"
+    },
+    {
+      "contains": ["installdaemon", "zoomdaemon"],
+      "severity": "info",
+      "label": "Daemon",
+      "color": "teal"
+    },
+    {
+      "contains": ["codesign"],
+      "severity": "info",
+      "label": "Codesign",
+      "color": "purple"
+    }
+  ]
+}

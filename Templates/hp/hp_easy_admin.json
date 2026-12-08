@@ -1,0 +1,75 @@
+{
+  "id": "hp_easy_admin",
+  "name": "HP Easy Admin",
+  "vendor": "hp",
+  "color": "red",
+  "description": "HP Easy Admin log (~/Library/Logs/HP Easy Admin.log) — yyyy-M-d H:m:s GMT ±offset <Level>: [Component] - message.",
+  "detect": [
+    "<info>:",
+    "<error>:",
+    "<warning>:",
+    "hp.com",
+    "ospsw"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "~/Library/Logs/HP Easy Admin.log"
+  ],
+  "dayDividers": true,
+  "icon": ["/Applications/HP Easy Admin.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{1,2}-\\d{1,2} \\d{1,2}:\\d{1,2}:\\d{1,2}) GMT [-+][\\d.]+ <(?<level>[^>]+)>:\\s*(?:\\[(?<component>[^\\]]+)\\] - )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 160,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 72,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "component",
+      "title": "Component",
+      "width": 200,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    }
+  },
+  "rules": []
+}

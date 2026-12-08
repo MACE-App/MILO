@@ -1,0 +1,98 @@
+{
+  "id": "mcxtools",
+  "name": "macOS MDM Client (MCXTools)",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "macOS MDM / managed-client log (/Library/Logs/MCXTools.log) — Mon DD HH:MM:SS process[pid] [level] [context] message.",
+  "detect": [
+    "mcxtoolsinterface",
+    "mdmdaemon",
+    "mdmclient",
+    "missing entitlements"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/Library/Logs/MCXTools.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:apple.logo"],
+  "linePattern": "^(?<timestamp>\\w{3}\\s+\\d+\\s+\\d{2}:\\d{2}:\\d{2}) (?<process>\\S+)\\[(?<pid>\\d+)\\] \\[(?<level>[^\\]]+)\\] \\[(?<context>[^\\]]*)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 130,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "process",
+      "title": "Process",
+      "width": 130,
+      "secondary": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "context",
+      "title": "Context",
+      "width": 180,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "*": {
+      "severity": "info",
+      "color": "blue",
+      "label": "INFO"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "missing entitlements",
+        "error",
+        "failed",
+        "denied",
+        "unable to",
+        "could not",
+        "giving up"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "log file created",
+        "starting",
+        "completed"
+      ],
+      "severity": "info",
+      "label": "Run",
+      "color": "blue"
+    }
+  ]
+}

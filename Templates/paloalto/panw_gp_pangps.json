@@ -1,0 +1,87 @@
+{
+  "id": "panw_gp",
+  "name": "GlobalProtect (PanGPS)",
+  "vendor": "paloalto",
+  "color": "orange",
+  "description": "Palo Alto GlobalProtect service logs (PanGPS, PanNExt, PanGpHip, PanGpHipMp under /Library/Logs/PaloAltoNetworks/GlobalProtect) — P<pid>-T<tid> MM/DD/YYYY HH:MM:SS:mmm Level(code): message.",
+  "detect": [
+    "debug(",
+    "info (",
+    "error(",
+    "warn ("
+  ],
+  "minMatch": 0.12,
+  "paths": [
+    "/Library/Logs/PaloAltoNetworks/GlobalProtect/PanGPS.log",
+    "/Library/Logs/PaloAltoNetworks/GlobalProtect/PanNExt.log",
+    "/Library/Logs/PaloAltoNetworks/GlobalProtect/PanGpHip.log",
+    "/Library/Logs/PaloAltoNetworks/GlobalProtect/PanGpHipMp.log",
+    "~/Library/Logs/PaloAltoNetworks/GlobalProtect/PanGPA.log",
+    "/Library/Logs/PaloAltoNetworks/GlobalProtect/PanGPA.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.paloaltonetworks.GlobalProtect.client", "/Applications/GlobalProtect.app"],
+  "linePattern": "^(?<thread>P\\s*\\d+-T\\d+)\\s+(?<timestamp>\\d{2}/\\d{2}/\\d{4} \\d{2}:\\d{2}:\\d{2}:\\d{3}) (?<level>\\w+)\\s*\\(\\s*(?<code>\\d+)\\):\\s?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 170,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "thread",
+      "title": "Thread",
+      "width": 110,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "code",
+      "title": "Code",
+      "width": 55,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    }
+  },
+  "rules": []
+}

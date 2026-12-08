@@ -1,0 +1,84 @@
+{
+  "id": "panw_gp_event",
+  "name": "GlobalProtect Events",
+  "vendor": "paloalto",
+  "color": "orange",
+  "description": "Palo Alto GlobalProtect event log (/Library/Logs/PaloAltoNetworks/GlobalProtect/pan_gp_event.log) — MM/DD/YYYY HH:MM:SS:mmm [Level]: message. High-level portal/gateway/connection events. Every line is logged at [Info ], so the event's real severity comes from its message (rules below), not the level tag.",
+  "detect": [
+    "[info ]:",
+    "[error]:",
+    "[warning]:",
+    "[warn ]:"
+  ],
+  "minMatch": 0.5,
+  "paths": [
+    "/Library/Logs/PaloAltoNetworks/GlobalProtect/pan_gp_event.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.paloaltonetworks.GlobalProtect.client", "/Applications/GlobalProtect.app"],
+  "linePattern": "^(?<timestamp>\\d{2}/\\d{2}/\\d{4} \\d{2}:\\d{2}:\\d{2}:\\d{3}) \\[(?<level>\\w+)\\s*\\]:\\s?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 170,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "fail",
+        "error",
+        "unable",
+        "cannot",
+        "denied",
+        "rejected",
+        "disconnected",
+        "timed out",
+        "timeout",
+        "invalid",
+        "not connected"
+      ],
+      "severity": "error",
+      "label": "Issue",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "warning",
+        "retry",
+        "retrying",
+        "deferred"
+      ],
+      "severity": "warning",
+      "label": "Warn",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "completed",
+        "connected",
+        "success",
+        "established",
+        "started",
+        "signed in",
+        "enabled"
+      ],
+      "severity": "success",
+      "label": "OK",
+      "color": "green"
+    }
+  ]
+}

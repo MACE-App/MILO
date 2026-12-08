@@ -1,0 +1,72 @@
+{
+  "id": "jumpcloud_agent",
+  "name": "JumpCloud Agent",
+  "vendor": "jumpcloud",
+  "color": "green",
+  "description": "JumpCloud agent log (/var/log/jcagent.log, rotated to jcagent.log.prev*) — current 'time=… PID=… level=… msg=…' format and the legacy 'yyyy/MM/dd HH:mm:ss [pid] message' format.",
+  "detect": [
+    "level=info msg=",
+    "level=warning msg=",
+    "level=error msg=",
+    "level=debug msg=",
+    "jumpcloud",
+    "workflow polic"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/jcagent.log",
+    "/var/log/jcUpdate.log",
+    "/var/log/jctray.log",
+    "~/Library/Logs/JumpCloud/jc-user-agent.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.jumpcloud.jcagent-tray", "/Applications/Jumpcloud.app"],
+  "linePattern": "^(?:time=)?(?<timestamp>\\d{4}[-/]\\d{2}[-/]\\d{2} \\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[-+]\\d{2}:?\\d{2})?) (?:PID=|\\[)(?<pid>\\d+)\\]? (?:level=(?<level>\\w+) msg=)?(?<message>.*)$",
+  "columns": [
+    { "field": "timestamp", "title": "Time", "width": 200, "secondary": true },
+    { "field": "pid", "title": "PID", "width": 60, "secondary": true, "hidden": true },
+    { "field": "level", "title": "Level", "width": 64, "secondary": true, "badge": true },
+    { "field": "message", "title": "Message" }
+  ],
+  "levelField": "level",
+  "levels": {
+    "debug": { "severity": "debug", "color": "gray", "label": "Debug" },
+    "info": { "severity": "info", "color": "primary", "label": "Info" },
+    "warning": { "severity": "warning", "color": "orange", "label": "Warn" },
+    "warn": { "severity": "warning", "color": "orange", "label": "Warn" },
+    "error": { "severity": "error", "color": "red", "label": "Error" },
+    "fatal": { "severity": "error", "color": "red", "label": "Fatal" }
+  },
+  "rules": [
+    {
+      "contains": ["checks failed", "could not seal", "failed", "err="],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": ["user updates complete"],
+      "severity": "success",
+      "label": "Users",
+      "color": "green"
+    },
+    {
+      "contains": ["runworkflow", "workflow"],
+      "severity": "info",
+      "label": "Command",
+      "color": "teal"
+    },
+    {
+      "contains": ["policy", "policies"],
+      "severity": "info",
+      "label": "Policy",
+      "color": "cyan"
+    },
+    {
+      "contains": ["registration"],
+      "severity": "info",
+      "label": "Register",
+      "color": "purple"
+    }
+  ]
+}

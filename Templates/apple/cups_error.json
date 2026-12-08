@@ -1,0 +1,70 @@
+{
+  "id": "cups_error",
+  "name": "macOS CUPS Error Log",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "CUPS printing service error log (/var/log/cups/error_log): a one-letter level (E, W, N, I, D/d, A, C, X), a bracketed timestamp, then the message.",
+  "detect": [
+    "cupsd",
+    "/cups/",
+    "[job ",
+    "[client ",
+    "printer",
+    "scheduler"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/cups/error_log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:apple.logo"],
+  "linePattern": "^(?<level>[EWNIDdACX]) \\[(?<time>[^\\]]+)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "time",
+      "title": "Time",
+      "width": 185,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 56,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "X": { "severity": "error", "color": "red", "label": "EMERG" },
+    "A": { "severity": "error", "color": "red", "label": "ALERT" },
+    "C": { "severity": "error", "color": "red", "label": "CRIT" },
+    "E": { "severity": "error", "color": "red", "label": "ERROR" },
+    "W": { "severity": "warning", "color": "orange", "label": "WARN" },
+    "N": { "severity": "info", "color": "blue", "label": "NOTICE" },
+    "I": { "severity": "info", "color": "primary", "label": "INFO" },
+    "D": { "severity": "debug", "color": "gray", "label": "DEBUG" }
+  },
+  "rules": [
+    {
+      "contains": [
+        "unknown directive"
+      ],
+      "severity": "warning",
+      "label": "Config",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "[job "
+      ],
+      "severity": "info",
+      "label": "Job",
+      "color": "blue"
+    }
+  ]
+}

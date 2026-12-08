@@ -1,0 +1,130 @@
+{
+  "id": "onedrive_standalone_updater",
+  "name": "OneDrive Standalone Updater Daemon",
+  "vendor": "microsoft",
+  "color": "indigo",
+  "description": "Microsoft OneDrive standalone updater daemon log — downloads, validates, and installs OneDrive updates (/Library/Logs/Microsoft/OneDrive/OneDriveStandaloneUpdaterDaemon.log).",
+  "detect": [
+    "standaloneupdaterdaemon[",
+    "onedrivestandaloneupdater",
+    "check compatibility for updater version",
+    "validate codesign on path",
+    "com.microsoft.onedrive"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/Library/Logs/Microsoft/OneDrive/OneDriveStandaloneUpdaterDaemon.log",
+    "~/Library/Logs/Microsoft/OneDrive/OneDriveStandaloneUpdaterDaemon.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.microsoft.OneDrive", "/Applications/OneDrive.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) (?<process>\\w+)\\[(?<pid>\\d+):(?<tid>[0-9a-fx]+)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 165,
+      "secondary": true
+    },
+    {
+      "field": "process",
+      "title": "Process",
+      "width": 190,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "tid",
+      "title": "TID",
+      "width": 64,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "failed",
+        "could not",
+        "unable to",
+        " denied",
+        "error",
+        "invalid",
+        "does not meet",
+        "aborted"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "downlaod",
+        "download package",
+        "package url",
+        "package hash"
+      ],
+      "severity": "info",
+      "label": "Download",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "validate codesign",
+        "validating connection",
+        "check compatibility",
+        "requirement string",
+        "retrieve requirement",
+        "requirement object",
+        "got requirement",
+        "got attributes"
+      ],
+      "severity": "info",
+      "label": "Validate",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "is locked",
+        "is unlocked"
+      ],
+      "severity": "debug",
+      "label": "Lock",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "initializing daemon",
+        "stopping deamon",
+        "stopping daemon",
+        "running stop command",
+        "no process to signal"
+      ],
+      "severity": "debug",
+      "label": "Lifecycle",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "validation succeeded",
+        "codesign is valid",
+        "package is valid",
+        "got validated"
+      ],
+      "severity": "success",
+      "label": "Valid",
+      "color": "green"
+    }
+  ]
+}

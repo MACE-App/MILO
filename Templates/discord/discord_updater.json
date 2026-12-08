@@ -1,0 +1,133 @@
+{
+  "id": "discord_updater",
+  "name": "Discord Updater",
+  "vendor": "discord",
+  "color": "indigo",
+  "description": "Discord's native updater log (~/Library/Application Support/discord/logs/Discord_updater_rCURRENT.log, rotated as Discord_updater_r0000N.log) — `[YYYY-MM-DD HH:MM:SS.ffffff ±HH:MM] LEVEL [module]: message`.",
+  "detect": [
+    "[updater]:",
+    "[updater_client",
+    "updater_client::"
+  ],
+  "minMatch": 0.3,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Application Support/discord/logs/Discord_updater_rCURRENT.log"
+  ],
+  "icon": [
+    "com.hnc.Discord",
+    "/Applications/Discord.app"
+  ],
+  "runs": {
+    "title": "Update",
+    "start": [
+      "Starting update to latest"
+    ],
+    "end": [
+      "Already up to date",
+      "Update to latest finished"
+    ]
+  },
+  "linePattern": "^\\[(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+ [-+]\\d{2}:\\d{2})\\] (?<level>[A-Z]+) \\[(?<component>[^\\]]+)\\]: (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 215,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "component",
+      "title": "Module",
+      "width": 190,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "TRACE": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "TRACE"
+    },
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Install of module",
+        "Requesting installation of"
+      ],
+      "severity": "info",
+      "label": "Install",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "Starting update to latest",
+        "Update to latest"
+      ],
+      "severity": "info",
+      "label": "Update",
+      "color": "indigo"
+    },
+    {
+      "contains": [
+        "Already up to date"
+      ],
+      "severity": "info",
+      "label": "Current",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "reqwest::Error",
+        "Failed to cleanup",
+        "Couldn't cleanup"
+      ],
+      "severity": "warning",
+      "label": "Failed",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "Opening installer database",
+        "Opened installer database",
+        "Dropping database reference"
+      ],
+      "severity": "debug",
+      "label": "DB",
+      "color": "gray"
+    }
+  ]
+}

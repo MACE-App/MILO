@@ -1,0 +1,142 @@
+{
+  "id": "webex",
+  "name": "Webex",
+  "vendor": "cisco",
+  "color": "teal",
+  "description": "Cisco Webex app logs (~/Library/Logs/SparkMacDesktop — current_log.txt, media/, restarter/, AppLifeCycle/, StartupLog.log, FinderLog.log, HelperLog.log) — `ISO8601Z <Level> [pid:thread][]Source.cpp:123 function::message`, or `YYYY-MM-DD HH:MM:SS.mmm <Level> message` for the launcher logs.",
+  "detect": [
+    "<info> [",
+    "<debug> [",
+    "<error> [",
+    "<warn> [",
+    "<debug> ",
+    "<info> "
+  ],
+  "minMatch": 0.4,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Logs/SparkMacDesktop/current_log.txt",
+    "~/Library/Logs/SparkMacDesktop/last_run_current_log.txt",
+    "~/Library/Logs/SparkMacDesktop/media/current_log.txt",
+    "~/Library/Logs/SparkMacDesktop/StartupLog.log"
+  ],
+  "icon": [
+    "Cisco-Systems.Spark",
+    "/Applications/Webex.app"
+  ],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z?) <(?<level>[A-Za-z]+)> (?:\\[(?<pid>\\d+):(?<thread>0x[0-9a-f]+)\\]\\[[^\\]]*\\](?<source>\\S+:\\d+) )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 195,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 55,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "thread",
+      "title": "Thread",
+      "width": 85,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "source",
+      "title": "Source",
+      "width": 220,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "Debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "Info": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "Warn": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "Warning": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "Error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "Fatal": {
+      "severity": "error",
+      "color": "red",
+      "label": "FATAL"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "CoreFramework has started",
+        "Starting helper process"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "onExit::",
+        "Exiting database"
+      ],
+      "severity": "info",
+      "label": "Exit",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "::[RTP]",
+        "::[SQ]",
+        "SQAudio",
+        "SQVideo",
+        "MediaApplication"
+      ],
+      "severity": "debug",
+      "label": "Media",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "Login",
+        "UCLogin",
+        "token"
+      ],
+      "severity": "info",
+      "label": "Auth",
+      "color": "indigo"
+    }
+  ]
+}

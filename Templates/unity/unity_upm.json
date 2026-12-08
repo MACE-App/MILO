@@ -1,0 +1,100 @@
+{
+  "id": "unity_upm",
+  "name": "Unity Package Manager",
+  "vendor": "unity",
+  "color": "gray",
+  "description": "Unity Package Manager server log (~/Library/Logs/Unity/upm.log) — `[ISO8601Z][LEVEL] message`.",
+  "detect": [
+    "][info]",
+    "][warn]",
+    "][error]",
+    "][debug]",
+    "upm",
+    "package"
+  ],
+  "minMatch": 0.5,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Logs/Unity/upm.log"
+  ],
+  "icon": [
+    "com.unity3d.unityhub",
+    "/Applications/Unity Hub.app",
+    "symbol:cube"
+  ],
+  "linePattern": "^\\[(?<timestamp>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z)\\]\\[(?<level>[A-Z]+)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 195,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "VERBOSE": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "VERBOSE"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Request received"
+      ],
+      "severity": "info",
+      "label": "Request",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "Request completed",
+        "Response sent"
+      ],
+      "severity": "info",
+      "label": "Done",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "IPC server started"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "green"
+    }
+  ]
+}

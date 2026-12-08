@@ -1,0 +1,86 @@
+{
+  "id": "ppp",
+  "name": "macOS PPP / VPN",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "macOS PPP / L2TP VPN connection log (/var/log/ppp.log) — Day Mon DD HH:MM:SS YYYY : message.",
+  "detect": [
+    "l2tp",
+    "publish_entry",
+    "scdset",
+    "ipsec",
+    "ppp interface"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/ppp.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:apple.logo"],
+  "linePattern": "^(?<timestamp>\\w{3} \\w{3}\\s+\\d+ \\d{2}:\\d{2}:\\d{2} \\d{4}) : (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 180,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "failed",
+        "error",
+        "cannot",
+        "could not",
+        "unable to",
+        "timeout",
+        "denied",
+        "no route",
+        "terminated with"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "disconnect",
+        "hangup",
+        "down event",
+        "terminating"
+      ],
+      "severity": "warning",
+      "label": "Down",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "connect",
+        "connection established",
+        "up event",
+        "interface created",
+        "authentication succeeded"
+      ],
+      "severity": "success",
+      "label": "Up",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "l2tp",
+        "ipsec",
+        "publish_entry",
+        "scdset",
+        "negotiat"
+      ],
+      "severity": "debug",
+      "label": "VPN",
+      "color": "gray"
+    }
+  ]
+}

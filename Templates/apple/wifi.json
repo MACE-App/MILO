@@ -1,0 +1,106 @@
+{
+  "id": "wifi",
+  "name": "macOS Wi-Fi Log",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "macOS Wi-Fi / airportd log (/var/log/wifi.log). Best-effort: handles both the newer '[airport]/pid @[…] (file:line)' format and the older '<airportd[88]>' / '<kernel>' format.",
+  "detect": [
+    "[airport]",
+    "airportd",
+    "com.apple.airport",
+    "wl0",
+    "airport_brcm"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/wifi.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:apple.logo"],
+  "linePattern": "^(?<timestamp>(?:\\w{3} )?\\w{3}\\s+\\d{1,2} \\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?) (?:\\[(?<component>[^\\]]+)\\]/\\d+ @\\[[^\\]]+\\] \\((?<source>[^)]+)\\) |<(?<process>[^>]+)> )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 160,
+      "secondary": true
+    },
+    {
+      "field": "component",
+      "title": "Component",
+      "width": 90,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "process",
+      "title": "Process",
+      "width": 110,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "source",
+      "title": "Source",
+      "width": 200,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "error",
+        "failed",
+        "denied",
+        "timeout",
+        "unable to",
+        "could not"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "warning",
+        "deauth",
+        "disassociat",
+        "disconnect",
+        "lost"
+      ],
+      "severity": "warning",
+      "label": "Warn",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "associat",
+        "roam",
+        "join",
+        "connect",
+        "scan",
+        "channel",
+        "rssi"
+      ],
+      "severity": "info",
+      "label": "Wi-Fi",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "dq:'com.apple.airportd",
+        "timer.q",
+        "command.q",
+        "acknowledging"
+      ],
+      "severity": "debug",
+      "label": "Queue",
+      "color": "gray"
+    }
+  ]
+}

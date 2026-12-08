@@ -1,0 +1,96 @@
+{
+  "id": "onedrive_client",
+  "name": "OneDrive Client",
+  "vendor": "microsoft",
+  "color": "indigo",
+  "description": "Microsoft OneDrive sync-client log (~/Library/Logs/OneDrive/Business1/OneDrive-*.log) — CSV: MM-DD-YY,HH:MM:SS.mmm,seq,thread,,source(line),,,LEVEL,message. LEVEL is NRM/VRB/WRN/ERR.",
+  "detect": [
+    ",nrm,",
+    ",vrb,",
+    ",err,",
+    ",warn,",
+    ",inf,"
+  ],
+  "minMatch": 0.3,
+  "dayDividers": true,
+  "icon": ["com.microsoft.OneDrive", "/Applications/OneDrive.app"],
+  "linePattern": "^(?<timestamp>\\d{2}-\\d{2}-\\d{2},\\d{2}:\\d{2}:\\d{2}\\.\\d+),(?<seq>[0-9a-f]+),(?<thread>[0-9a-f]+),[^,]*,(?<source>[^,]+),[^,]*,[^,]*,(?<level>[A-Z]+),(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 170,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 60,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "seq",
+      "title": "#",
+      "width": 48,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "thread",
+      "title": "Thread",
+      "width": 90,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "source",
+      "title": "Source",
+      "width": 190,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "ERR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERR"
+    },
+    "FTL": {
+      "severity": "error",
+      "color": "red",
+      "label": "FATAL"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "WRN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "NRM": {
+      "severity": "info",
+      "color": "primary",
+      "label": "NRM"
+    },
+    "INF": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "VRB": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "VRB"
+    }
+  },
+  "rules": []
+}

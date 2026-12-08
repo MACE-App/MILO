@@ -1,0 +1,115 @@
+{
+  "id": "chromium",
+  "name": "Chromium / Google Updater",
+  "vendor": "google",
+  "color": "yellow",
+  "description": "Chromium-style logs — Google Updater (~/Library/Application Support/Google/GoogleUpdater/updater.log), Chrome/Edge chrome_debug.log — `[pid:tid:MMDD/HHMMSS.micro:LEVEL:file.cc:line] message`.",
+  "detect": [
+    ":verbose1:",
+    ":verbose2:",
+    ":info:",
+    ":warning:",
+    ":error:",
+    ":fatal:"
+  ],
+  "minMatch": 0.5,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Application Support/Google/GoogleUpdater/updater.log",
+    "/Library/Application Support/Google/GoogleUpdater/updater.log"
+  ],
+  "icon": ["com.google.Chrome", "/Applications/Google Chrome.app", "org.chromium.Chromium"],
+  "linePattern": "^\\[(?<pid>\\d+):(?<thread>\\d+):(?<timestamp>\\d{4}/\\d{6}\\.\\d+):(?<level>[A-Z0-9_]+):(?<source>[^\\]]+)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 80,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "source",
+      "title": "Source",
+      "width": 200,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "VERBOSE1": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "V1"
+    },
+    "VERBOSE2": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "V2"
+    },
+    "VERBOSE3": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "V3"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "FATAL": {
+      "severity": "error",
+      "color": "red",
+      "label": "FATAL"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "update check",
+        "checkforupdate",
+        "update_check"
+      ],
+      "severity": "info",
+      "label": "Check",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "install",
+        "installing",
+        "installer"
+      ],
+      "severity": "info",
+      "label": "Install",
+      "color": "teal"
+    }
+  ]
+}

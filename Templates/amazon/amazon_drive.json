@@ -1,0 +1,118 @@
+{
+  "id": "amazon_drive",
+  "name": "Amazon Photos / Drive",
+  "vendor": "amazon",
+  "color": "orange",
+  "description": "Amazon Photos (Cloud Drive) desktop logs (~/Library/Logs/Amazon Cloud Drive/AmazonCloudDrive-<date>.log and AmazonCloudDrive.error-<date>.log) — a `[Info]` system header, then `[YYYY-MM-DD HH:MM:SS.mmm ±HH:MM  Level] [context] message`.",
+  "detect": [
+    " info] [",
+    " error] [",
+    " warn] [",
+    " debug] [",
+    " warning] [",
+    "clouddrivedesktop"
+  ],
+  "minMatch": 0.3,
+  "minStructure": 0.3,
+  "dayDividers": true,
+  "icon": [
+    "/Applications/Amazon Photos.app",
+    "/Applications/Amazon Drive.app",
+    "symbol:photo.on.rectangle"
+  ],
+  "linePattern": "^\\[(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3} [-+]\\d{2}:\\d{2})\\s+(?<level>[A-Za-z]+)\\] \\[(?<context>[^\\]]*)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 205,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "context",
+      "title": "Context",
+      "width": 120,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "Trace": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "TRACE"
+    },
+    "Debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "Info": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "Warn": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "Warning": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "Error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "Fatal": {
+      "severity": "error",
+      "color": "red",
+      "label": "FATAL"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Application Initialized"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "Forbidden",
+        "Unauthorized",
+        "Not Found"
+      ],
+      "severity": "error",
+      "label": "HTTP",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "upload",
+        "download",
+        "sync"
+      ],
+      "severity": "info",
+      "label": "Sync",
+      "color": "blue"
+    }
+  ]
+}

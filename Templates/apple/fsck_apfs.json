@@ -1,0 +1,85 @@
+{
+  "id": "fsck_apfs",
+  "name": "macOS fsck (APFS)",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "APFS filesystem check results (/var/log/fsck_apfs.log).",
+  "detect": [
+    "fsck_apfs",
+    "quickcheck",
+    "checking the container",
+    "filesystem clean"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/fsck_apfs.log"
+  ],
+  "dayDividers": false,
+  "icon": ["com.apple.DiskUtility", "symbol:apple.logo"],
+  "linePattern": "^(?<device>/dev/\\S+): (?<message>.*)$",
+  "columns": [
+    {
+      "field": "device",
+      "title": "Device",
+      "width": 120,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "is mounted with write access"
+      ],
+      "severity": "warning",
+      "label": "Mounted",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "error:",
+        "corrupt",
+        "invalid",
+        "could not",
+        "failed",
+        "fault",
+        "inconsistent"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "filesystem clean",
+        "appears to be ok",
+        "the volume was repaired",
+        "verified"
+      ],
+      "severity": "success",
+      "label": "Clean",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "fsck_apfs started",
+        "fsck_apfs completed"
+      ],
+      "severity": "info",
+      "label": "Run",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "checking",
+        "verifying"
+      ],
+      "severity": "debug",
+      "label": "Check",
+      "color": "gray"
+    }
+  ]
+}

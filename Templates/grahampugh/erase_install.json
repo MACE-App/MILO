@@ -1,0 +1,126 @@
+{
+  "id": "erase_install",
+  "name": "erase-install",
+  "vendor": "grahampugh",
+  "color": "indigo",
+  "description": "Graham Pugh erase-install macOS reinstall/upgrade log (/Library/Management/erase-install/log/erase-install.log) — date | vVERSION | [function] message.",
+  "detect": [
+    "erase-install",
+    "| v",
+    "[check_",
+    "startosinstall"
+  ],
+  "minMatch": 0.4,
+  "paths": [
+    "/Library/Management/erase-install/log/erase-install.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:arrow.counterclockwise.circle"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\s*\\|\\s*v(?<version>[\\w.+-]+)\\s*\\|\\s*(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "version",
+      "title": "Version",
+      "width": 64,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "ERROR",
+        "failed",
+        "cannot continue",
+        "exit code: 1"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "WARNING"
+      ],
+      "severity": "warning",
+      "label": "Warning",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "OK - "
+      ],
+      "severity": "success",
+      "label": "OK",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "script execution started",
+        "script exit code: 0"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "downloading",
+        "downloaded",
+        "caching",
+        "mist-cli",
+        "fetching"
+      ],
+      "severity": "info",
+      "label": "Download",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "startosinstall",
+        "eraseinstall",
+        "[postinstall]",
+        "installer"
+      ],
+      "severity": "info",
+      "label": "Install",
+      "color": "purple"
+    },
+    {
+      "contains": [
+        "verifying",
+        "checksum"
+      ],
+      "severity": "info",
+      "label": "Verify",
+      "color": "cyan"
+    },
+    {
+      "contains": [
+        "[check_",
+        "[get_"
+      ],
+      "severity": "debug",
+      "label": "Check",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "dialog"
+      ],
+      "severity": "debug",
+      "label": "Dialog",
+      "color": "gray"
+    }
+  ]
+}

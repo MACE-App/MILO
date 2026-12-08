@@ -1,0 +1,74 @@
+{
+  "id": "mace_app",
+  "name": "M.A.C.E. App",
+  "vendor": "mace",
+  "color": "cyan",
+  "description": "The M.A.C.E. app's own log (~/Library/Logs/MACE/MACE.log) — `[YYYY-MM-DD HH:MM:SS] [LEVEL] message`. (The mSCP baseline log is the separate \"mSCP Project\" template.)",
+  "detect": [
+    "] [info] ",
+    "] [warning] ",
+    "] [warn] ",
+    "] [error] ",
+    "] [debug] "
+  ],
+  "minMatch": 0.5,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Logs/MACE/MACE.log"
+  ],
+  "icon": ["com.mace.app", "/Applications/MACE.app"],
+  "linePattern": "^\\[(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\] \\[(?<level>[A-Z]+)\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 72,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "CRITICAL": {
+      "severity": "error",
+      "color": "red",
+      "label": "CRIT"
+    }
+  },
+  "rules": []
+}

@@ -1,0 +1,107 @@
+{
+  "id": "outset",
+  "name": "Outset",
+  "vendor": "macadmins",
+  "color": "mint",
+  "description": "Mac Admins Outset boot/login script runner log (/var/log/outset.log, ~/Library/Logs/outset.log) — date LEVEL: message.",
+  "detect": [
+    " INFO: ",
+    " DEBUG: ",
+    " ERROR: ",
+    " FAULT: ",
+    "outset"
+  ],
+  "minMatch": 0.5,
+  "paths": [
+    "/var/log/outset.log",
+    "~/Library/Logs/outset.log"
+  ],
+  "dayDividers": true,
+  "icon": ["io.macadmins.Outset", "/usr/local/outset/Outset.app", "symbol:play.circle"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\s+(?<level>[A-Z]+):\\s*(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "FAULT": {
+      "severity": "error",
+      "color": "red",
+      "label": "FAULT"
+    },
+    "DEFAULT": {
+      "severity": "info",
+      "color": "primary",
+      "label": "DEFAULT"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Executing script",
+        "Installing package"
+      ],
+      "severity": "info",
+      "label": "Run",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "Processing scheduled runs",
+        "Processing scripts"
+      ],
+      "severity": "info",
+      "label": "Process",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "skipping",
+        "network unavailable",
+        "waiting for network"
+      ],
+      "severity": "warning",
+      "label": "Network",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "checksum"
+      ],
+      "severity": "info",
+      "label": "Verify",
+      "color": "cyan"
+    }
+  ]
+}

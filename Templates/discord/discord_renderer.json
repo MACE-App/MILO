@@ -1,0 +1,99 @@
+{
+  "id": "discord_renderer",
+  "name": "Discord App (Renderer)",
+  "vendor": "discord",
+  "color": "indigo",
+  "description": "Discord's JavaScript console log (~/Library/Application Support/discord/logs/renderer_js.log and renderer_js.old.log) — electron-log `[YYYY-MM-DD HH:MM:SS.mmm] [level]  message`.",
+  "detect": [
+    "discord",
+    "[spellchecker]",
+    "contextbridge"
+  ],
+  "minMatch": 0.1,
+  "minStructure": 0.3,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Application Support/discord/logs/renderer_js.log",
+    "~/Library/Application Support/discord/logs/renderer_js.old.log"
+  ],
+  "icon": [
+    "com.hnc.Discord",
+    "/Applications/Discord.app"
+  ],
+  "linePattern": "^\\[(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3})\\] \\[(?<level>[a-z]+)\\]\\s+(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 175,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "verbose": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "VERBOSE"
+    },
+    "info": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "warn": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Uncaught"
+      ],
+      "severity": "error",
+      "label": "Uncaught",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "was preloaded using link preload",
+        "Content Security Policy",
+        "ResizeObserver loop"
+      ],
+      "severity": "debug",
+      "label": "Noise",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "[Spellchecker]"
+      ],
+      "severity": "info",
+      "label": "Spellcheck",
+      "color": "teal"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "plex_updater",
+  "name": "Plex Updater",
+  "vendor": "plex",
+  "color": "orange",
+  "description": "Plex desktop app updater log (~/Library/Logs/Plex/Plex Updater.log) — `LEVEL  (pid) message`, no timestamps; Qt's indented diagnostics fold into the line above.",
+  "detect": [
+    "updater",
+    "update install",
+    "child process",
+    "installing new and updated files",
+    "patching files",
+    "copy bundle"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "~/Library/Logs/Plex/Plex Updater.log"
+  ],
+  "dayDividers": false,
+  "icon": ["tv.plex.desktop", "/Applications/Plex.app"],
+  "linePattern": "^(?<level>[A-Z]+)\\s+\\((?<pid>\\d+)\\) (?<message>.*)$",
+  "columns": [
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 56,
+      "secondary": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "DEBUG": { "severity": "debug", "color": "gray", "label": "DEBUG" },
+    "INFO": { "severity": "info", "color": "primary", "label": "INFO" },
+    "WARN": { "severity": "warning", "color": "orange", "label": "WARN" },
+    "WARNING": { "severity": "warning", "color": "orange", "label": "WARN" },
+    "ERROR": { "severity": "error", "color": "red", "label": "ERROR" }
+  },
+  "rules": [
+    {
+      "contains": [
+        "error",
+        "failed",
+        "failure",
+        "insufficient rights"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "update install completed"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "starting update installation",
+        "copy bundle",
+        "patching files",
+        "installing new and updated files",
+        "uninstalling removed files",
+        "verifying files",
+        "moving bundle",
+        "removing backups"
+      ],
+      "severity": "info",
+      "label": "Install",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "started updater",
+        "starting main application"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "using tmpdir",
+        "loaded script",
+        "updater version",
+        "started child process"
+      ],
+      "severity": "debug",
+      "label": "Setup",
+      "color": "gray"
+    }
+  ]
+}

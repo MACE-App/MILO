@@ -1,0 +1,56 @@
+{
+  "id": "google_drivefs",
+  "name": "Google Drive for desktop",
+  "vendor": "google",
+  "color": "yellow",
+  "description": "Google Drive for desktop (DriveFS) log (~/Library/Application Support/Google/DriveFS/Logs/drive_fs.txt, rotated to drive_fs_1..7.txt) — UTC timestamp with the level letter glued on, [thread][tag] file.cc:line:Function message. Protobuf dumps continue on following lines.",
+  "detect": [
+    "sync_engine.cc",
+    "drive_fs",
+    "cello::",
+    ".cc:"
+  ],
+  "minMatch": 0.2,
+  "minStructure": 0.25,
+  "paths": [
+    "~/Library/Application Support/Google/DriveFS/Logs/drive_fs.txt"
+  ],
+  "dayDividers": true,
+  "icon": ["com.google.drivefs", "/Applications/Google Drive.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z)(?<level>[IWEF]) \\[(?<thread>[^\\]]+)\\](?:\\[(?<tag>[^\\]]+)\\])? (?<source>\\S+:\\d+:\\S+) (?<message>.*)$",
+  "columns": [
+    { "field": "timestamp", "title": "Time (UTC)", "width": 185, "secondary": true },
+    { "field": "level", "title": "Level", "width": 50, "secondary": true, "badge": true },
+    { "field": "thread", "title": "Thread", "width": 140, "secondary": true, "hidden": true },
+    { "field": "tag", "title": "Tag", "width": 50, "secondary": true, "hidden": true },
+    { "field": "source", "title": "Source", "width": 260, "secondary": true },
+    { "field": "message", "title": "Message" }
+  ],
+  "levelField": "level",
+  "levels": {
+    "I": { "severity": "info", "color": "primary", "label": "Info" },
+    "W": { "severity": "warning", "color": "orange", "label": "Warn" },
+    "E": { "severity": "error", "color": "red", "label": "Error" },
+    "F": { "severity": "error", "color": "red", "label": "Fatal" }
+  },
+  "rules": [
+    {
+      "contains": ["terminating with error", "onaccountproblem", "is deprecated", "failed to start core", "http 401", "http 403", "http 5"],
+      "severity": "error",
+      "label": "Problem",
+      "color": "red"
+    },
+    {
+      "contains": ["drive_fs log started"],
+      "severity": "info",
+      "label": "Start",
+      "color": "indigo"
+    },
+    {
+      "contains": ["sync_engine", "push task", "pull"],
+      "severity": "info",
+      "label": "Sync",
+      "color": "teal"
+    }
+  ]
+}

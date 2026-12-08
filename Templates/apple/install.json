@@ -1,0 +1,157 @@
+{
+  "id": "install",
+  "name": "macOS Install Log",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "macOS installer / software update log (/var/log/install.log). Handles both the ISO-timestamped format and the syslog-style lines written during early boot / OS install.",
+  "detect": [
+    "softwareupdated",
+    "softwareupdate[",
+    "installd",
+    "suscan",
+    "package authoring"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/install.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:apple.logo"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}[-+]\\d{2,4}|\\w{3}\\s+\\d{1,2} \\d{2}:\\d{2}:\\d{2}) (?<host>\\S+) (?<process>[\\w. -]+)\\[(?<pid>\\d+)\\]: (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 170,
+      "secondary": true
+    },
+    {
+      "field": "host",
+      "title": "Host",
+      "width": 110,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "process",
+      "title": "Process",
+      "width": 140,
+      "secondary": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "package authoring: error",
+        "failed to get bridge device",
+        "not considering majoros",
+        "unable to idle exit"
+      ],
+      "severity": "debug",
+      "label": "Note",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "error",
+        "failed",
+        "abort",
+        "denied",
+        "could not",
+        "unable to"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "installed successfully",
+        "installation complete",
+        "update complete",
+        "completed successfully"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "updates found",
+        "available updates",
+        "no update",
+        "new version",
+        "third party update",
+        "external updates"
+      ],
+      "severity": "info",
+      "label": "Updates",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "downloading",
+        "downloaded",
+        "installing",
+        "starting softwareupdate"
+      ],
+      "severity": "info",
+      "label": "Setup",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "suscan",
+        "scan for",
+        "scan finished",
+        "scan completed",
+        "scan with options",
+        "msu scan",
+        "legacy scan",
+        "elapsed scan",
+        "cli scan",
+        "start scan"
+      ],
+      "severity": "debug",
+      "label": "Scan",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "adding client",
+        "removing client",
+        "connection invalidated",
+        "on-console client"
+      ],
+      "severity": "debug",
+      "label": "Client",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "suosu",
+        "supreferencemanager",
+        "backgroundactiv",
+        "js:",
+        "got status",
+        "cli invoked",
+        "minorprimarydescriptor",
+        "majorprimarydescriptor"
+      ],
+      "severity": "debug",
+      "label": "System",
+      "color": "gray"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "anker_dock",
+  "name": "Anker Dock Manager",
+  "vendor": "anker",
+  "color": "cyan",
+  "description": "Anker Dock Manager logs (~/Library/Logs/AnkerDockManager/main.log, renderer.log, YYYY-MM-DD.log) — electron-log `[YYYY-MM-DD HH:MM:SS.mmm] [level]  (scope)  message`.",
+  "detect": [
+    "(a210",
+    "(renderer)",
+    "(usbdetector",
+    "(devicemanager)",
+    "(container)",
+    "(full-updater)",
+    "(main-window)",
+    "dock"
+  ],
+  "minMatch": 0.3,
+  "minStructure": 0.3,
+  "dayDividers": true,
+  "icon": [
+    "com.anker.pcankerdockmanager",
+    "/Applications/AnkerDockManager.app"
+  ],
+  "linePattern": "^\\[(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3})\\] \\[(?<level>[a-z]+)\\]\\s+(?:\\((?<scope>[^)]+)\\)\\s+)?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 175,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 65,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "scope",
+      "title": "Scope",
+      "width": 140,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "verbose": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "VERBOSE"
+    },
+    "info": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "warn": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "(UsbDetector",
+        "(DeviceManager)"
+      ],
+      "severity": "info",
+      "label": "USB",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "(full-updater)",
+        "fw_version",
+        "firmware"
+      ],
+      "severity": "info",
+      "label": "Update",
+      "color": "blue"
+    }
+  ]
+}

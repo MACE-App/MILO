@@ -1,0 +1,94 @@
+{
+  "id": "msteams_binary_updater",
+  "name": "Microsoft Teams Binary Updater",
+  "vendor": "microsoft",
+  "color": "indigo",
+  "description": "Microsoft Teams binary delta update log — per-file patching performed by the autoupdate helper (/Library/Logs/Microsoft/MSTeams/binary_updater.log).",
+  "detect": [
+    "delta update:",
+    "moving patched file",
+    "with patchfile",
+    "binarydelta",
+    ".patchfile"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/Library/Logs/Microsoft/MSTeams/binary_updater.log",
+    "~/Library/Logs/Microsoft/MSTeams/binary_updater.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.microsoft.teams2", "/Applications/Microsoft Teams.app"],
+  "linePattern": "^(?:\\[(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\] )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "failed",
+        "could not",
+        "unable to",
+        " denied",
+        "error",
+        "aborted",
+        "returned non-zero"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "delta update:"
+      ],
+      "severity": "info",
+      "label": "Update",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "patching "
+      ],
+      "severity": "info",
+      "label": "Patch",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "moving patched file"
+      ],
+      "severity": "info",
+      "label": "Move",
+      "color": "indigo"
+    },
+    {
+      "contains": [
+        "renaming",
+        "renamed"
+      ],
+      "severity": "info",
+      "label": "Rename",
+      "color": "purple"
+    },
+    {
+      "contains": [
+        "returned 0",
+        "ran successfully",
+        "successfully",
+        "success"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    }
+  ]
+}

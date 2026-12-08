@@ -1,0 +1,71 @@
+{
+  "id": "ms_sso_extension",
+  "name": "Microsoft Enterprise SSO Extension",
+  "vendor": "microsoft",
+  "color": "blue",
+  "description": "Microsoft Enterprise SSO plug-in / Platform SSO extension log from Company Portal (~/Library/Containers/com.microsoft.CompanyPortalMac.ssoextension/Data/Library/Caches/Logs/Microsoft/SSOExtension/SSOExtension <date>.log, also SSOExtension.log in CompanyPortal.zip) — local time:ms | level | [TID MSAL ver Mac os [UTC]] message.",
+  "detect": [
+    " MSAL ",
+    "SSO request",
+    "PRT",
+    "WPJ",
+    "authorization request",
+    "Browser SSO"
+  ],
+  "minMatch": 0.3,
+  "dayDividers": true,
+  "icon": ["com.microsoft.CompanyPortalMac", "/Applications/Company Portal.app"],
+  "runs": {
+    "title": "Request",
+    "start": ["Handling SSO request", "Beginning authorization request", "Handling silent SSO request"],
+    "end": ["Finished SSO request", "Request complete"]
+  },
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}:\\d{3}) \\| (?<level>[A-Z]) \\| (?:TID=(?<thread>\\d+) (?<msal>MSAL \\S+ Mac \\S+) \\[[^\\]]*\\] )?(?<message>.*)$",
+  "columns": [
+    { "field": "timestamp", "title": "Time", "width": 165, "secondary": true },
+    { "field": "level", "title": "Level", "width": 56, "secondary": true, "badge": true },
+    { "field": "thread", "title": "Thread", "width": 70, "secondary": true, "hidden": true },
+    { "field": "msal", "title": "MSAL", "width": 150, "secondary": true, "hidden": true },
+    { "field": "message", "title": "Message" }
+  ],
+  "levelField": "level",
+  "levels": {
+    "I": { "severity": "info", "color": "primary", "label": "Info" },
+    "W": { "severity": "warning", "color": "orange", "label": "Warn" },
+    "E": { "severity": "error", "color": "red", "label": "Error" },
+    "V": { "severity": "debug", "color": "gray", "label": "Verbose" },
+    "D": { "severity": "debug", "color": "gray", "label": "Debug" }
+  },
+  "rules": [
+    {
+      "contains": ["error domain=", "failed to", "status: -", "deserializing device config"],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": ["acquired prt", "sso response is successful", "discovery succeeded", "finished sso request", "request complete"],
+      "severity": "success",
+      "label": "OK",
+      "color": "green"
+    },
+    {
+      "contains": ["prt"],
+      "severity": "info",
+      "label": "PRT",
+      "color": "indigo"
+    },
+    {
+      "contains": ["needs ui", "showing webview"],
+      "severity": "info",
+      "label": "UI",
+      "color": "purple"
+    },
+    {
+      "contains": ["feature flag"],
+      "severity": "debug",
+      "label": "Flag",
+      "color": "gray"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "installomator",
+  "name": "Installomator",
+  "vendor": "installomator",
+  "color": "green",
+  "description": "Installomator app install/update log (/var/log/Installomator.log) — date : LEVEL : label : message.",
+  "detect": [
+    "installomator",
+    " : info",
+    " : debug",
+    " : req",
+    " : error",
+    " : warn"
+  ],
+  "minMatch": 0.4,
+  "paths": [
+    "/var/log/Installomator.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:shippingbox"],
+  "linePattern": "^(?:Script result: |\\|)?(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\s*:?\\s*(?<level>[A-Z]+)\\s*:\\s*(?<label>\\S*)\\s*:\\s*(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "label",
+      "title": "App",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "ERROR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "DEBUG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "REQ": {
+      "severity": "info",
+      "color": "blue",
+      "label": "Req"
+    },
+    "REG": {
+      "severity": "info",
+      "color": "gray",
+      "label": "Skip"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "exit code 0",
+        "installation successful",
+        "all done"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "end installomator, exit code"
+      ],
+      "severity": "warning",
+      "label": "Exit",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "no newer version",
+        "there is no newer",
+        "same as installed"
+      ],
+      "severity": "info",
+      "label": "Current",
+      "color": "mint"
+    },
+    {
+      "contains": [
+        "verifying",
+        "team id matching"
+      ],
+      "severity": "info",
+      "label": "Verify",
+      "color": "indigo"
+    },
+    {
+      "contains": [
+        "found app at",
+        "app(s) found"
+      ],
+      "severity": "info",
+      "label": "Found",
+      "color": "cyan"
+    },
+    {
+      "contains": [
+        "blocking process",
+        "killing process"
+      ],
+      "severity": "info",
+      "label": "Process",
+      "color": "yellow"
+    },
+    {
+      "contains": [
+        "start installomator"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "downloading",
+        "downloaded",
+        "installing",
+        "copying",
+        "extracting",
+        "mounting",
+        "mounted",
+        "unpacking",
+        "finishing"
+      ],
+      "severity": "info",
+      "label": "Setup",
+      "color": "teal"
+    }
+  ]
+}

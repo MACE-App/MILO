@@ -1,0 +1,118 @@
+{
+  "id": "megasync",
+  "name": "MEGAsync",
+  "vendor": "mega",
+  "color": "red",
+  "description": "MEGA desktop app logs (~/Library/Application Support/Mega Limited/MEGAsync/logs/MEGAsync.log and mega.gfxworker.*.log) — `MM/DD-HH:MM:SS.micro 0xTHREAD LEVEL message [file.cpp:123]`.",
+  "detect": [
+    " dtl ",
+    " dbg ",
+    " err  ",
+    "program start",
+    "megasync"
+  ],
+  "minMatch": 0.3,
+  "minStructure": 0.4,
+  "paths": [
+    "~/Library/Application Support/Mega Limited/MEGAsync/logs/MEGAsync.log"
+  ],
+  "icon": [
+    "mega.mac",
+    "/Applications/MEGAsync.app",
+    "symbol:icloud"
+  ],
+  "linePattern": "^(?<timestamp>\\d{2}/\\d{2}(?:/\\d{2})?-\\d{2}:\\d{2}:\\d{2}\\.\\d+) (?<thread>0x[0-9a-f]+) (?<level>[A-Z]+)\\s+(?<message>.*?)(?: \\[(?<source>[\\w./-]+:\\d+)\\])?$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 160,
+      "secondary": true
+    },
+    {
+      "field": "thread",
+      "title": "Thread",
+      "width": 105,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 60,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "source",
+      "title": "Source",
+      "width": 170,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "DTL": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DETAIL"
+    },
+    "DBG": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "INFO": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "WARN": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "ERR": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "CRIT": {
+      "severity": "error",
+      "color": "red",
+      "label": "CRIT"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "program start"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "upload",
+        "download",
+        "transfer"
+      ],
+      "severity": "info",
+      "label": "Transfer",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "sync"
+      ],
+      "severity": "info",
+      "label": "Sync",
+      "color": "teal"
+    }
+  ]
+}

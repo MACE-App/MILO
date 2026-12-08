@@ -1,0 +1,89 @@
+{
+  "id": "fsck_hfs",
+  "name": "macOS fsck (HFS+)",
+  "vendor": "apple",
+  "color": "blue",
+  "description": "HFS+ filesystem check results (/var/log/fsck_hfs.log).",
+  "detect": [
+    "fsck_hfs",
+    "the volume",
+    "appears to be ok",
+    "checking catalog"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/fsck_hfs.log"
+  ],
+  "dayDividers": false,
+  "icon": ["com.apple.DiskUtility", "symbol:apple.logo"],
+  "linePattern": "^(?:(?<device>/dev/\\S+): )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "device",
+      "title": "Device",
+      "width": 120,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "permission denied",
+        "no write",
+        "is mounted"
+      ],
+      "severity": "warning",
+      "label": "Access",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "error",
+        "corrupt",
+        "invalid",
+        "could not",
+        "can't open",
+        "failed",
+        "overlap",
+        "inconsistent",
+        "needs to be repaired"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "appears to be ok",
+        "the volume was repaired",
+        "filesystem clean",
+        "verified"
+      ],
+      "severity": "success",
+      "label": "OK",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "fsck_hfs started",
+        "fsck_hfs completed"
+      ],
+      "severity": "info",
+      "label": "Run",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "checking",
+        "verifying"
+      ],
+      "severity": "debug",
+      "label": "Check",
+      "color": "gray"
+    }
+  ]
+}

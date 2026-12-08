@@ -1,0 +1,118 @@
+{
+  "id": "appautopatch",
+  "name": "App Auto-Patch",
+  "vendor": "appautopatch",
+  "color": "blue",
+  "description": "App Auto-Patch (AAP) via Dialog — Mac app patching logs (/Library/Management/AppAutoPatch/logs/aap.log and aap_verbose.log). Syslog-style line with a bracketed [LEVEL]. The verbose log uses the log_verbose process; startup banners use aap-starter.",
+  "detect": [
+    "log_aap[",
+    "log_verbose[",
+    "App Auto-Patch",
+    "appautopatch"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/Library/Management/AppAutoPatch/logs/aap.log",
+    "/Library/Management/AppAutoPatch/logs/aap_verbose.log"
+  ],
+  "dayDividers": true,
+  "icon": ["symbol:arrow.triangle.2.circlepath.circle"],
+  "linePattern": "^(?<timestamp>\\w{3} \\w{3} +\\d{1,2} \\d{2}:\\d{2}:\\d{2}) (?<host>\\S+) [\\w.-]+\\[(?<pid>\\d+)\\]: (?:\\[(?<level>[A-Z]+)\\] )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 72,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "host",
+      "title": "Host",
+      "width": 130,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "FATAL": {
+      "severity": "error",
+      "label": "FATAL",
+      "color": "red"
+    },
+    "ERROR": {
+      "severity": "error",
+      "label": "ERROR",
+      "color": "red"
+    },
+    "WARNING": {
+      "severity": "warning",
+      "label": "WARN",
+      "color": "orange"
+    },
+    "STATUS": {
+      "severity": "success",
+      "label": "STATUS",
+      "color": "green"
+    },
+    "INSTALL": {
+      "severity": "success",
+      "label": "INSTALL",
+      "color": "mint"
+    },
+    "EXIT": {
+      "severity": "info",
+      "label": "EXIT",
+      "color": "gray"
+    },
+    "NOTICE": {
+      "severity": "info",
+      "label": "NOTICE",
+      "color": "blue"
+    },
+    "INFO": {
+      "severity": "info",
+      "label": "INFO",
+      "color": "teal"
+    },
+    "REQ": {
+      "severity": "info",
+      "label": "REQ",
+      "color": "indigo"
+    },
+    "QUIT": {
+      "severity": "info",
+      "label": "QUIT",
+      "color": "gray"
+    },
+    "DEBUG": {
+      "severity": "debug",
+      "label": "DEBUG",
+      "color": "gray"
+    },
+    "VERBOSE": {
+      "severity": "debug",
+      "label": "VERBOSE",
+      "color": "gray"
+    }
+  },
+  "rules": []
+}

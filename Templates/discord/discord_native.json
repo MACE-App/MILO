@@ -1,0 +1,115 @@
+{
+  "id": "discord_native",
+  "name": "Discord Native Modules",
+  "vendor": "discord",
+  "color": "indigo",
+  "description": "Logs from Discord's native modules — discord_utils.log, discord_krisp.log (noise suppression) and friends in ~/Library/Application Support/discord/logs — `[YYYY-Mon-DD HH:MM:SS.mmm ±HH:MM][pid:tid][level ] message`.",
+  "detect": [
+    "][info ]",
+    "][warning]",
+    "][error]",
+    "][debug]",
+    "][trace]",
+    "krisp"
+  ],
+  "minMatch": 0.5,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Application Support/discord/logs/discord_utils.log",
+    "~/Library/Application Support/discord/logs/discord_krisp.log"
+  ],
+  "icon": [
+    "com.hnc.Discord",
+    "/Applications/Discord.app"
+  ],
+  "linePattern": "^\\[(?<timestamp>\\d{4}-[A-Z][a-z]{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+ [-+]\\d{2}:\\d{2})\\]\\[\\s*(?<pid>\\d+):(?<thread>\\d+)\\]\\[(?<level>[a-z]+)\\s*\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 200,
+      "secondary": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 55,
+      "secondary": true
+    },
+    {
+      "field": "thread",
+      "title": "Thread",
+      "width": 80,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "trace": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "TRACE"
+    },
+    "debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "info": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "warning": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "critical": {
+      "severity": "error",
+      "color": "red",
+      "label": "CRIT"
+    },
+    "fatal": {
+      "severity": "error",
+      "color": "red",
+      "label": "FATAL"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Logging initialized"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "Krisp SDK",
+        "krisp"
+      ],
+      "severity": "info",
+      "label": "Krisp",
+      "color": "teal"
+    }
+  ]
+}

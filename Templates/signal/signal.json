@@ -1,0 +1,108 @@
+{
+  "id": "signal",
+  "name": "Signal",
+  "vendor": "signal",
+  "color": "blue",
+  "description": "Signal Desktop logs (~/Library/Application Support/Signal/logs/app.log, main.log and rotated .1/.2 copies) — pino JSON lines: `{\"level\":30,\"time\":\"ISO8601\",\"msg\":\"[component] message\"}`.",
+  "detect": [
+    "\",\"msg\":\"["
+  ],
+  "minMatch": 0.5,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Application Support/Signal/logs/app.log",
+    "~/Library/Application Support/Signal/logs/main.log"
+  ],
+  "icon": [
+    "org.whispersystems.signal-desktop",
+    "/Applications/Signal.app"
+  ],
+  "linePattern": "^\\{\\\"level\\\":(?<level>\\d+),\\\"time\\\":\\\"(?<timestamp>[^\\\"]+)\\\",\\\"msg\\\":\\\"(?:\\[(?<component>[^\\]]+)\\] ?)?(?<message>.*?)\\\"\\}$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 195,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 70,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "component",
+      "title": "Component",
+      "width": 190,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "10": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "TRACE"
+    },
+    "20": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "30": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "40": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "50": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    },
+    "60": {
+      "severity": "error",
+      "color": "red",
+      "label": "FATAL"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "updater"
+      ],
+      "severity": "info",
+      "label": "Update",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "WebSocket",
+        "websocket",
+        "keepalive"
+      ],
+      "severity": "debug",
+      "label": "Network",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "startup",
+        "app ready"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "green"
+    }
+  ]
+}

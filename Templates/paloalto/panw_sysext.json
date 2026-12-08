@@ -1,0 +1,33 @@
+{
+  "id": "panw_sysext",
+  "name": "GlobalProtect System Extension",
+  "vendor": "paloalto",
+  "color": "orange",
+  "description": "Palo Alto GlobalProtect system-extension service dump (/Library/Logs/PaloAltoNetworks/GlobalProtect/sysext.service.log) — a 'date' header line followed by tab-separated PID / status / service rows. Each date starts an entry; the service rows are grouped beneath it.",
+  "detect": [
+    "com.paloaltonetworks.dem",
+    "globalprotect.client.extension",
+    "com.paloaltonetworks.gp",
+    "com.paloaltonetworks.panotificationsvc"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/Library/Logs/PaloAltoNetworks/GlobalProtect/sysext.service.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.paloaltonetworks.GlobalProtect.client", "/Applications/GlobalProtect.app"],
+  "linePattern": "^(?<timestamp>\\w{3} \\w{3}\\s+\\d{1,2} \\d{2}:\\d{2}:\\d{2} [A-Z]{2,5} \\d{4})\\s*$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 200,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Service status (PID / status / label)"
+    }
+  ],
+  "rules": []
+}

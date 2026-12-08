@@ -1,0 +1,185 @@
+{
+  "id": "msautoupdate",
+  "name": "Microsoft AutoUpdate",
+  "vendor": "microsoft",
+  "color": "indigo",
+  "description": "Microsoft AutoUpdate / Update Assistant log (/Library/Logs/Microsoft/autoupdate.log).",
+  "detect": [
+    "microsoft update assistant",
+    "mauservice",
+    "msau04",
+    "schedulecheckforupdates"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/Library/Logs/Microsoft/autoupdate.log",
+    "~/Library/Logs/Microsoft/autoupdate.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.microsoft.autoupdate2", "/Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}) \\[(?<component>[^\\]]+)\\] <(?<level>[^>]+)> (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 64,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "component",
+      "title": "Component",
+      "width": 180,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "Error": {
+      "severity": "error",
+      "label": "ERROR",
+      "color": "red"
+    },
+    "Warning": {
+      "severity": "warning",
+      "label": "WARN",
+      "color": "orange"
+    },
+    "Info": {
+      "severity": "info",
+      "label": "INFO",
+      "color": "blue"
+    },
+    "Debug": {
+      "severity": "debug",
+      "label": "DEBUG",
+      "color": "gray"
+    },
+    "Verbose": {
+      "severity": "debug",
+      "label": "VERBOSE",
+      "color": "gray"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "failed to",
+        "could not",
+        "unable to",
+        " denied",
+        "timed out",
+        "fatal",
+        "aborted"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "no applicable update",
+        "no updates",
+        "up to date",
+        "no update",
+        "already up to date",
+        "nothing to update"
+      ],
+      "severity": "success",
+      "label": "Up to date",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "update available",
+        "available update",
+        "new version",
+        "newer version",
+        "ready to install",
+        "pending update"
+      ],
+      "severity": "info",
+      "label": "Update",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "downloading",
+        "fetching",
+        "download"
+      ],
+      "severity": "info",
+      "label": "Download",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "installing",
+        "installed",
+        "install"
+      ],
+      "severity": "info",
+      "label": "Install",
+      "color": "indigo"
+    },
+    {
+      "contains": [
+        "schedulecheckforupdates",
+        "check for update",
+        "checking for update",
+        "/actions",
+        "/campaigns",
+        "mwsonboot"
+      ],
+      "severity": "debug",
+      "label": "Check",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "helper tool",
+        "connection request",
+        "xpc listener",
+        "cloning connection",
+        "logging connection"
+      ],
+      "severity": "debug",
+      "label": "Helper",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "lifecycle",
+        "launch sequence",
+        "terminate",
+        "session",
+        "appregistry",
+        "configuration.metadata"
+      ],
+      "severity": "debug",
+      "label": "Lifecycle",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "success",
+        "successfully",
+        "completed",
+        "complete"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    }
+  ]
+}

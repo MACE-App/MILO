@@ -1,0 +1,91 @@
+{
+  "id": "depnotify",
+  "name": "DEPNotify",
+  "vendor": "jamf",
+  "color": "teal",
+  "description": "DEPNotify onboarding control log (/var/tmp/depnotify.log) — Command:/Status: directives written by deployment scripts. No timestamps.",
+  "detect": [
+    "Command: ",
+    "Status: "
+  ],
+  "minMatch": 0.7,
+  "paths": [
+    "/var/tmp/depnotify.log"
+  ],
+  "icon": ["menu.nomad.DEPNotify", "/Applications/Utilities/DEPNotify.app"],
+  "linePattern": "^(?<kind>Command|Status):\\s*(?<message>.*)$",
+  "columns": [
+    {
+      "field": "kind",
+      "title": "Type",
+      "width": 80,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "Command: Quit"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "Command: Restart",
+        "Command: Logout"
+      ],
+      "severity": "warning",
+      "label": "Session",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "Command: Alert",
+        "Command: Notification"
+      ],
+      "severity": "warning",
+      "label": "Alert",
+      "color": "yellow"
+    },
+    {
+      "contains": [
+        "Command: Determinate"
+      ],
+      "severity": "debug",
+      "label": "Progress",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "Command: MainTitle",
+        "Command: MainText",
+        "Command: Image",
+        "Command: WindowTitle",
+        "Command: WindowStyle",
+        "Command: Video",
+        "Command: YouTube",
+        "Command: Website",
+        "Command: SetWebViewURL",
+        "Command: ContinueButton",
+        "Command: KillCommandFile"
+      ],
+      "severity": "info",
+      "label": "Setup",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "Status: "
+      ],
+      "severity": "info",
+      "label": "Status",
+      "color": "blue"
+    }
+  ]
+}

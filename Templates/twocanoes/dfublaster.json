@@ -1,0 +1,89 @@
+{
+  "id": "dfublaster",
+  "name": "DFU Blaster",
+  "vendor": "twocanoes",
+  "color": "mint",
+  "description": "Twocanoes DFU Blaster Pro log (~/Library/Logs/dfublaster.log) — ISO8601 timestamp, process(pid): source.swift:line function message. No level field; severity comes from the message.",
+  "detect": [
+    "dfu blaster",
+    "twocanoes",
+    "applicationdidfinishlaunching"
+  ],
+  "minMatch": 0.2,
+  "paths": [
+    "~/Library/Logs/dfublaster.log"
+  ],
+  "dayDividers": true,
+  "icon": ["/Applications/DFU Blaster Pro.app", "/Applications/DFU Blaster.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[-+]\\d{2}:\\d{2}) (?<process>.+?)\\((?<pid>\\d+)\\): (?<source>\\S+:\\d+) (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 175,
+      "secondary": true
+    },
+    {
+      "field": "process",
+      "title": "Process",
+      "width": 120,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "source",
+      "title": "Source",
+      "width": 180,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "error",
+        "failed",
+        "failure",
+        "could not",
+        "unable to",
+        "denied",
+        "invalid",
+        "timed out"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "warning",
+        "retry",
+        "retrying"
+      ],
+      "severity": "warning",
+      "label": "Warn",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "success",
+        "completed",
+        "finished",
+        "connected"
+      ],
+      "severity": "success",
+      "label": "OK",
+      "color": "green"
+    }
+  ]
+}

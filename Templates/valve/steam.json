@@ -1,0 +1,110 @@
+{
+  "id": "steam",
+  "name": "Steam",
+  "vendor": "valve",
+  "color": "blue",
+  "description": "Steam client logs (~/Library/Application Support/Steam/logs/*.txt — content_log, connection_log, console_log, bootstrap_log, cloud_log…) — `[YYYY-MM-DD HH:MM:SS] message`.",
+  "detect": [
+    "appid",
+    "steam",
+    "[u:1:",
+    "depot",
+    "cmlist",
+    "downloading update",
+    "package file",
+    "workshop",
+    "client version: ",
+    "gameid",
+    "parental",
+    "content cache",
+    "shader manager",
+    "game recording",
+    "[ none ]",
+    "setloginstate"
+  ],
+  "minMatch": 0.05,
+  "dayDividers": true,
+  "paths": [
+    "~/Library/Application Support/Steam/logs/content_log.txt",
+    "~/Library/Application Support/Steam/logs/connection_log.txt",
+    "~/Library/Application Support/Steam/logs/console_log.txt",
+    "~/Library/Application Support/Steam/logs/bootstrap_log.txt",
+    "~/Library/Application Support/Steam/logs/cloud_log.txt"
+  ],
+  "icon": [
+    "com.valvesoftware.steam",
+    "/Applications/Steam.app"
+  ],
+  "linePattern": "^\\[(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\](?:\\[[\\d.]+\\])? (?:\\[(?<state>[A-Za-z ]+), \\d+, \\d+\\] )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "state",
+      "title": "State",
+      "width": 110,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "error",
+        "failed",
+        "failure"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "warning"
+      ],
+      "severity": "warning",
+      "label": "Warning",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "update started",
+        "Downloading update",
+        "App update changed",
+        "AppID"
+      ],
+      "severity": "info",
+      "label": "Update",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "Game process added",
+        "LaunchApp",
+        "Game process removed"
+      ],
+      "severity": "info",
+      "label": "Game",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "Logged Off",
+        "Logging On",
+        "Connecting",
+        "RecvMsgClientLogOnResponse"
+      ],
+      "severity": "info",
+      "label": "Connection",
+      "color": "teal"
+    }
+  ]
+}

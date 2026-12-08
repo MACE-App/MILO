@@ -1,0 +1,107 @@
+{
+  "id": "codex_desktop",
+  "name": "Codex Desktop",
+  "vendor": "openai",
+  "color": "gray",
+  "description": "OpenAI Codex desktop app logs (~/Library/Logs/com.openai.codex/YYYY/MM/DD/codex-desktop-*.log) — `ISO8601Z level [component] message`.",
+  "detect": [
+    "[electron-",
+    "[appserverconnection]",
+    "[tpp-",
+    "[sparkle]",
+    "[ipc",
+    "[window-manager]",
+    "[browser-",
+    "codex",
+    "[bundledplugins",
+    "[remote-connections"
+  ],
+  "minMatch": 0.2,
+  "dayDividers": true,
+  "icon": [
+    "com.openai.codex",
+    "/Applications/Codex.app",
+    "symbol:terminal"
+  ],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z) (?<level>[a-z]+) (?:\\[(?<component>[^\\]]+)\\] )?(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 195,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 75,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "component",
+      "title": "Component",
+      "width": 200,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "info": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "warning": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "warn": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "Launching app"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "ResizeObserver loop"
+      ],
+      "severity": "debug",
+      "label": "Noise",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "[sparkle]",
+        "in_app_updates"
+      ],
+      "severity": "info",
+      "label": "Update",
+      "color": "blue"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "nudge",
+  "name": "Nudge",
+  "vendor": "macadmins",
+  "color": "pink",
+  "description": "Nudge update-enforcement log (/var/log/Nudge.log) — date host Nudge[pid]: [subsystem:category] message.",
+  "detect": [
+    "com.github.macadmins.nudge"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/Nudge.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.github.macadmins.Nudge", "/Applications/Utilities/Nudge.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+[-+]\\d{2,4})\\s+(?<host>\\S+)\\s+(?<process>\\w+)\\[(?<pid>\\d+)\\]:\\s+\\[[^:]+:(?<category>[^\\]]+)\\]\\s+(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 180,
+      "secondary": true
+    },
+    {
+      "field": "category",
+      "title": "Category",
+      "width": 120,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "category",
+  "levels": {
+    "sofa": {
+      "severity": "info",
+      "color": "gray",
+      "label": "SOFA"
+    },
+    "user-interface": {
+      "severity": "info",
+      "color": "blue",
+      "label": "UI"
+    },
+    "softwareupdate-download": {
+      "severity": "info",
+      "color": "teal",
+      "label": "Download"
+    },
+    "softwareupdate-device": {
+      "severity": "info",
+      "color": "purple",
+      "label": "Device"
+    },
+    "softwareupdate-list": {
+      "severity": "info",
+      "color": "mint",
+      "label": "List"
+    },
+    "preferences-profile": {
+      "severity": "info",
+      "color": "indigo",
+      "label": "Prefs"
+    },
+    "utilities": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "Util"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "remotectl: unable to find device"
+      ],
+      "severity": "debug",
+      "label": "DeviceID",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "failed to serialize profile configuration",
+        "failed to load data from url: file://",
+        "requiredminimumosversion 0.0 in sofa feed"
+      ],
+      "severity": "debug",
+      "label": "Config",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "error",
+        "failed",
+        "could not",
+        "unable to",
+        "no network",
+        "offline"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "exploited cves: true"
+      ],
+      "severity": "warning",
+      "label": "Exploit",
+      "color": "pink"
+    },
+    {
+      "contains": [
+        "device is fully updated"
+      ],
+      "severity": "success",
+      "label": "Updated",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "user clicked",
+        "user has selected",
+        "user deferred",
+        "deferral"
+      ],
+      "severity": "info",
+      "label": "User",
+      "color": "cyan"
+    },
+    {
+      "contains": [
+        "new nudge event detected"
+      ],
+      "severity": "info",
+      "label": "Event",
+      "color": "indigo"
+    }
+  ]
+}

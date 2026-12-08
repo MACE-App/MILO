@@ -1,0 +1,135 @@
+{
+  "id": "msteams_updater",
+  "name": "Microsoft Teams Updater",
+  "vendor": "microsoft",
+  "color": "indigo",
+  "description": "Microsoft Teams installer log — pre/postinstall scripts run during a Teams update via MAU (/Library/Logs/Microsoft/MSTeams/updater.log).",
+  "detect": [
+    "apple installer - preinstall",
+    "apple installer - postinstall",
+    "apple installer - contextinstall",
+    "mau install with ioc",
+    "registered to mau",
+    "binary delta update detected"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/Library/Logs/Microsoft/MSTeams/updater.log",
+    "~/Library/Logs/Microsoft/MSTeams/updater.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.microsoft.teams2", "/Applications/Microsoft Teams.app"],
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}) \\[(?<component>[^\\]]+)\\] <(?<pid>\\d+)> -- (?<level>\\w+) -- (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 72,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "component",
+      "title": "Component",
+      "width": 200,
+      "secondary": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "Error": {
+      "severity": "error",
+      "label": "ERROR",
+      "color": "red"
+    },
+    "Warning": {
+      "severity": "warning",
+      "label": "WARN",
+      "color": "orange"
+    },
+    "Info": {
+      "severity": "info",
+      "label": "INFO",
+      "color": "blue"
+    },
+    "Debug": {
+      "severity": "debug",
+      "label": "DEBUG",
+      "color": "gray"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "failed",
+        "could not",
+        "unable to",
+        " denied",
+        "returned non-zero",
+        "error",
+        "aborted"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "upgrade detected",
+        "update detected",
+        "install session id generated"
+      ],
+      "severity": "info",
+      "label": "Update",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "registered to mau",
+        "registering teams to mau"
+      ],
+      "severity": "info",
+      "label": "Register",
+      "color": "indigo"
+    },
+    {
+      "contains": [
+        "sending telemetry",
+        "sending preinstall telemetry",
+        "telemetry sent successfully"
+      ],
+      "severity": "debug",
+      "label": "Telemetry",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "script completed",
+        "script ran successfully",
+        "successfully",
+        "completed",
+        "up to date"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    }
+  ]
+}

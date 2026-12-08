@@ -1,0 +1,74 @@
+{
+  "id": "milo.deviceinfo",
+  "name": "Device Info",
+  "vendor": "milo",
+  "color": "teal",
+  "description": "The _DEVICE_INFO.txt report inside a Collect All Logs .zip: the Mac's identity, health, security, network, and which logs were collected, trimmed or left out. Each line splits into its label and value; problems are marked.",
+  "detect": [
+    "MILO — Collected Logs",
+    "== Health",
+    "== Security & management",
+    "== Network",
+    "== Included"
+  ],
+  "minMatch": 0.02,
+  "dayDividers": false,
+  "icon": ["symbol:desktopcomputer"],
+  "linePattern": "^\\s*(?:(?<label>[A-Za-z][A-Za-z0-9 &/.-]{0,22}):(?=\\s)\\s*)?(?<message>.*)$",
+  "columns": [
+    { "field": "label", "title": "Item", "width": 110, "secondary": true },
+    { "field": "message", "title": "Value" }
+  ],
+  "rules": [
+    {
+      "contains": ["== "],
+      "severity": "info",
+      "label": "Section",
+      "color": "teal"
+    },
+    {
+      "contains": ["MILO — Collected Logs"],
+      "severity": "info",
+      "label": "Report",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "FileVault is Off",
+        "disabled",
+        "MDM enrollment: No",
+        "Enrolled via DEP: No",
+        "unavailable (offline",
+        "none (no network)",
+        "not connected"
+      ],
+      "severity": "warning",
+      "label": "Check",
+      "color": "orange"
+    },
+    {
+      "contains": ["Skipped —", "Left out", "sandboxed app logs: skipped"],
+      "severity": "warning",
+      "label": "Left out",
+      "color": "orange"
+    },
+    {
+      "contains": ["Trimmed to their newest"],
+      "severity": "info",
+      "label": "Trimmed",
+      "color": "blue"
+    },
+    {
+      "contains": ["Collected ("],
+      "severity": "info",
+      "label": "Logs",
+      "color": "blue"
+    },
+    {
+      "contains": ["FileVault is On", "enabled", "MDM enrollment: Yes"],
+      "severity": "success",
+      "label": "OK",
+      "color": "green"
+    }
+  ]
+}

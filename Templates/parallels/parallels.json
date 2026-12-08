@@ -1,0 +1,102 @@
+{
+  "id": "parallels",
+  "name": "Parallels",
+  "vendor": "parallels",
+  "color": "brown",
+  "description": "Parallels Desktop / web-installer log (~/Library/Logs/parallels.log) — MM-DD HH:MM:SS.mmm L /module:pid:tid/ message. The single-letter code is not a reliable severity (it stays 'F' on both routine and error lines), so severity comes from the message.",
+  "detect": [
+    "/prl_",
+    "/prldirs",
+    "parallelsdirs",
+    "com.parallels"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "~/Library/Logs/parallels.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.parallels.desktop.console", "/Applications/Parallels Desktop.app"],
+  "linePattern": "^(?<timestamp>\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+) (?<level>\\w) /(?<module>[^:/]+):(?<pid>\\d+):(?<tid>[0-9a-f]+)/ (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 130,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "L",
+      "width": 32,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "module",
+      "title": "Module",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "tid",
+      "title": "TID",
+      "width": 64,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "failed",
+        "error",
+        "cannot",
+        "could not",
+        "unable to",
+        "denied",
+        "invalid",
+        "no route",
+        "timed out",
+        "timeout"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "warning",
+        "deprecated",
+        "retry",
+        "retrying"
+      ],
+      "severity": "warning",
+      "label": "Warn",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "succeeded",
+        "success",
+        "completed",
+        "installed",
+        "connected",
+        "started"
+      ],
+      "severity": "success",
+      "label": "OK",
+      "color": "green"
+    }
+  ]
+}

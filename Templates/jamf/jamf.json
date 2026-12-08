@@ -1,0 +1,172 @@
+{
+  "id": "jamf",
+  "name": "Jamf Log",
+  "vendor": "jamf",
+  "color": "teal",
+  "description": "Jamf Pro management binary log (jamf.log) — enrollment, policies, and package installs.",
+  "detect": [
+    "jamf[",
+    "jamfsoftware",
+    "Executing Policy",
+    "com.jamf.management"
+  ],
+  "minMatch": 0.35,
+  "paths": [
+    "/var/log/jamf.log"
+  ],
+  "dayDividers": true,
+  "icon": ["/Library/Application Support/JAMF/Jamf.app", "com.jamfsoftware.selfservice.mac", "/Applications/Self Service.app"],
+  "linePattern": "^(?<timestamp>\\w{3}\\s+\\w{3}\\s+\\d+\\s+\\d{2}:\\d{2}:\\d{2})\\s+(?<host>.+?)\\s+(?:(?<process>[\\w.]+)\\[(?<pid>\\d+)\\]|\\[(?<tag>[\\w.]+)\\]):\\s*(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "host",
+      "title": "Host",
+      "width": 110,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "pid",
+      "title": "PID",
+      "width": 56,
+      "secondary": true,
+      "hidden": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "error",
+        "fail",
+        "invalidated",
+        "must be trusted",
+        "could not",
+        "unable to",
+        "unauthorized",
+        "denied",
+        "token already invalid",
+        "unary operator expected",
+        "command not found",
+        "no such file",
+        "mismatched tag",
+        "not connect"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "successfully installed",
+        "enrollment complete",
+        "created successfully",
+        "was successful",
+        "return code: 0",
+        "installation complete",
+        "exiting"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "reenroll"
+      ],
+      "severity": "info",
+      "label": "Reenroll",
+      "color": "purple"
+    },
+    {
+      "contains": [
+        "executing policy"
+      ],
+      "severity": "info",
+      "label": "Policy",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "installing",
+        "caching package"
+      ],
+      "severity": "warning",
+      "label": "Install",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "verifying package",
+        "verifying"
+      ],
+      "severity": "info",
+      "label": "Verify",
+      "color": "indigo"
+    },
+    {
+      "contains": [
+        "enrolling",
+        "downloading",
+        "upgrading",
+        "setting self service"
+      ],
+      "severity": "info",
+      "label": "Setup",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "checking for polic",
+        "checking for patch",
+        "checking for"
+      ],
+      "severity": "debug",
+      "label": "Check",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "removing existing launchd",
+        "removing launchd",
+        "removing existing"
+      ],
+      "severity": "debug",
+      "label": "Cleanup",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "adding launchd task",
+        "updating daemon",
+        "flushing",
+        "management framework",
+        "enforcing",
+        "enforce"
+      ],
+      "severity": "debug",
+      "label": "Maint",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "no patch policies",
+        "no container info",
+        "no policies were",
+        "no patches"
+      ],
+      "severity": "debug",
+      "label": "Idle",
+      "color": "gray"
+    }
+  ]
+}

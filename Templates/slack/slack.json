@@ -1,0 +1,88 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "vendor": "slack",
+  "color": "pink",
+  "description": "Slack desktop logs (~/Library/Application Support/Slack/logs/default/browser.log, webapp-console.log…) — `[MM/DD/YY, HH:MM:SS:mmm] level: message`.",
+  "detect": [
+    "] info:",
+    "] warn:",
+    "] error:",
+    "] debug:"
+  ],
+  "minMatch": 0.15,
+  "dayDividers": true,
+  "icon": ["com.tinyspeck.slackmacgap", "/Applications/Slack.app"],
+  "linePattern": "^\\[(?<timestamp>\\d{2}/\\d{2}/\\d{2}, \\d{2}:\\d{2}:\\d{2}:\\d{3})\\] (?<level>[a-z]+): (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 185,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 72,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "debug": {
+      "severity": "debug",
+      "color": "gray",
+      "label": "DEBUG"
+    },
+    "info": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    },
+    "warn": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "error": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERROR"
+    }
+  },
+  "rules": [
+    {
+      "contains": [
+        "set_system_idle"
+      ],
+      "severity": "debug",
+      "label": "Idle",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "navigation"
+      ],
+      "severity": "info",
+      "label": "Nav",
+      "color": "indigo"
+    },
+    {
+      "contains": [
+        "reconnect",
+        "disconnected",
+        "websocket"
+      ],
+      "severity": "info",
+      "label": "Network",
+      "color": "teal"
+    }
+  ],
+  "minStructure": 0.15
+}

@@ -1,0 +1,73 @@
+{
+  "id": "okta_auth",
+  "name": "Okta Authentication Service",
+  "vendor": "okta",
+  "color": "purple",
+  "description": "Okta Device Access / Authentication Service log (/var/log/com.okta.authentication.service/OktaAuthenticationService.log) — yyyy/MM/dd HH:MM:SS:mmm ±offset {<emoji> \"Category\": {\"message\": ... }}. The emoji marks severity (🛑 error, ✅ success, ⚠️ warning).",
+  "detect": [
+    "defaultproperties",
+    "\"message\":",
+    "\"location\":"
+  ],
+  "minMatch": 0.4,
+  "paths": [
+    "/var/log/com.okta.authentication.service/OktaAuthenticationService.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.okta.mobile", "/Applications/Okta Verify.app"],
+  "linePattern": "^(?<timestamp>\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}:\\d{3} [-+]\\d{4}) \\{(?<level>\\S+) \"(?<category>[^\"]+)\": \\{\"message\": \"(?<message>[^\"]*)\".*$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 185,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 60,
+      "secondary": true,
+      "badge": true
+    },
+    {
+      "field": "category",
+      "title": "Category",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "🛑": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERR"
+    },
+    "❌": {
+      "severity": "error",
+      "color": "red",
+      "label": "ERR"
+    },
+    "⚠️": {
+      "severity": "warning",
+      "color": "orange",
+      "label": "WARN"
+    },
+    "✅": {
+      "severity": "success",
+      "color": "green",
+      "label": "OK"
+    },
+    "ℹ️": {
+      "severity": "info",
+      "color": "primary",
+      "label": "INFO"
+    }
+  },
+  "rules": []
+}

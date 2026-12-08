@@ -1,0 +1,94 @@
+{
+  "id": "jamf_selfservice",
+  "name": "Jamf Self Service",
+  "vendor": "jamf",
+  "color": "teal",
+  "description": "Jamf Self Service app log (~/Library/Logs/JAMF/selfservice.log and selfservice_debug.log) — [YYYY-MM-DD HH:MM:SS] message. No level field; severity comes from message keywords.",
+  "detect": [
+    "request:",
+    "request being made",
+    "request completed",
+    "jamfcloud",
+    "self service",
+    "server connectivity",
+    "state change"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "~/Library/Logs/JAMF/selfservice.log",
+    "~/Library/Logs/JAMF/selfservice_debug.log"
+  ],
+  "dayDividers": true,
+  "icon": ["com.jamfsoftware.selfservice.mac", "/Applications/Self Service.app", "com.jamf.selfserviceplus", "/Applications/Self Service+.app"],
+  "linePattern": "^\\[(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\] (?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 160,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "rules": [
+    {
+      "contains": [
+        "error",
+        "failed",
+        "failure",
+        "unable to",
+        "cannot",
+        "could not",
+        "denied",
+        "timed out",
+        "timeout",
+        "unauthorized"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "successfully",
+        "success",
+        "completed",
+        "enrolled",
+        "installed"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "warning"
+      ],
+      "severity": "warning",
+      "label": "Warn",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "request:"
+      ],
+      "severity": "info",
+      "label": "Request",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "server connectivity",
+        "state change",
+        "remote notification",
+        "push token"
+      ],
+      "severity": "debug",
+      "label": "Conn",
+      "color": "gray"
+    }
+  ]
+}

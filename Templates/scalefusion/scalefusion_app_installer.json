@@ -1,0 +1,138 @@
+{
+  "id": "scalefusion_app_installer",
+  "name": "Scalefusion App Installer",
+  "vendor": "scalefusion",
+  "color": "indigo",
+  "description": "Scalefusion Enterprise Store app installer log (/var/log/ScalefusionAppInstaller.log) — Installomator-style `date : LEVEL : App Name : message`, where the app name may contain spaces.",
+  "detect": [
+    "es app installer",
+    "es app installation",
+    "scalefusion",
+    "enterpriseappstore",
+    "download progress:",
+    "dnd apps"
+  ],
+  "minMatch": 0.3,
+  "paths": [
+    "/var/log/ScalefusionAppInstaller.log"
+  ],
+  "dayDividers": true,
+  "linePattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\s*:\\s*(?<level>[A-Z]+)\\s*:\\s*(?<app>[^:]*?)\\s*:\\s*(?<message>.*)$",
+  "columns": [
+    {
+      "field": "timestamp",
+      "title": "Time",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "level",
+      "title": "Level",
+      "width": 56,
+      "secondary": true
+    },
+    {
+      "field": "app",
+      "title": "App",
+      "width": 150,
+      "secondary": true
+    },
+    {
+      "field": "message",
+      "title": "Message"
+    }
+  ],
+  "levelField": "level",
+  "levels": {
+    "DEBUG": { "severity": "debug", "color": "gray", "label": "DEBUG" },
+    "INFO": { "severity": "info", "color": "primary", "label": "INFO" },
+    "REQ": { "severity": "info", "color": "primary", "label": "REQ" },
+    "WARN": { "severity": "warning", "color": "orange", "label": "WARN" },
+    "WARNING": { "severity": "warning", "color": "orange", "label": "WARN" },
+    "ERROR": { "severity": "error", "color": "red", "label": "ERROR" }
+  },
+  "rules": [
+    {
+      "contains": [
+        "error",
+        "failed",
+        "failure",
+        "not found",
+        "unable to",
+        "could not"
+      ],
+      "severity": "error",
+      "label": "Error",
+      "color": "red"
+    },
+    {
+      "contains": [
+        "installation completed successfully",
+        "installation successful",
+        "exit code 0"
+      ],
+      "severity": "success",
+      "label": "Done",
+      "color": "green"
+    },
+    {
+      "contains": [
+        "end es app installer"
+      ],
+      "severity": "warning",
+      "label": "Exit",
+      "color": "orange"
+    },
+    {
+      "contains": [
+        "start es app installer",
+        "starting es app installation"
+      ],
+      "severity": "info",
+      "label": "Start",
+      "color": "blue"
+    },
+    {
+      "contains": [
+        "starting download",
+        "downloaded successfully",
+        "http status"
+      ],
+      "severity": "info",
+      "label": "Download",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "download progress:"
+      ],
+      "severity": "debug",
+      "label": "Progress",
+      "color": "gray"
+    },
+    {
+      "contains": [
+        "installing",
+        "removing downloaded file"
+      ],
+      "severity": "info",
+      "label": "Install",
+      "color": "teal"
+    },
+    {
+      "contains": [
+        "type=",
+        "show_progress=",
+        "interrupt_dnd=",
+        "ignore_dnd_apps=",
+        "overwrite_appstore_apps=",
+        "auto-detected file type",
+        "app store",
+        "dnd"
+      ],
+      "severity": "debug",
+      "label": "Check",
+      "color": "gray"
+    }
+  ]
+}
