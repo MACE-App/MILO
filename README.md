@@ -32,6 +32,8 @@
 > file in [`Templates/`](Templates). Add one with a pull request, or
 > [request one](https://github.com/MACE-App/MILO/issues/new?template=template-request.yml)
 > with a sample log. [How templates work ↓](#templates-teach-milo-any-log)
+>
+> **MILO's source code will be made public here soon.**
 
 ## Contents
 
